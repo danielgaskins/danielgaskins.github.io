@@ -59,7 +59,7 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://danielgaskins.com/latchgate.html#software",
         "name": "LatchGate",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "description": "Zero-decode circuit-breaker compiler, runtime guardrail, and MCP server for open-weights LLMs (Transformers, vLLM, SGLang), 3D Video DiTs (LTX-Video), and embodied world models (NVIDIA Cosmos).",
         "url": "https://danielgaskins.com/latchgate.html",
         "codeRepository": "https://github.com/danielgaskins/latchgate",
@@ -104,7 +104,7 @@
 
     <main id="main" class="case-study">
       <section class="case-hero section-shell">
-        <p class="eyebrow"><span class="status-dot"></span> Open source / PyPI 0.1.1 / MCP · vLLM · SGLang · Diffusers · NVIDIA Cosmos</p>
+        <p class="eyebrow"><span class="status-dot"></span> Open source / PyPI 0.1.2 / MCP · vLLM · SGLang · Diffusers · NVIDIA Cosmos · Sovereign Legal</p>
         <h1>Compile a 57.1%-depth circuit breaker in minutes. Block silent failures before decode.</h1>
         <p class="case-hero__lede">
           Across autoregressive tool agents, 3D video generators, and action-conditioned robot world
@@ -140,7 +140,7 @@
           <div><strong>57.1%</strong><span>convergent commitment depth across 6 backbones</span></div>
           <div><strong>&lt; 1 ms</strong><span>LLM hook overhead (16.1 ms zero-decode 3D DiT)</span></div>
           <div><strong>0.0%</strong><span>benign false-trigger tax via conformal calibration</span></div>
-          <div><strong>06</strong><span>SHA-256 verified <code>safetensors</code> <code>.lgate</code> packs</span></div>
+          <div><strong>10</strong><span>SHA-256 verified <code>safetensors</code> <code>.lgate</code> packs</span></div>
         </div>
       </section>
 
@@ -258,10 +258,10 @@ with firewall.attach(world_model.dit) as step_cb:
           <p class="section-index">03 / PRE-BUILT .LGATE PACKS</p>
         </div>
         <div class="case-section__body">
-          <h2>Six SHA-256 verified checkpoints ready in one command.</h2>
+          <h2>Ten SHA-256 verified checkpoints ready in one command.</h2>
           <p class="case-section__lead">
             Run <code>latchgate list-packs</code> and <code>latchgate pull &lt;name&gt;</code> to fetch
-            any pre-calibrated gate directly from GitHub Releases or Hugging Face Hub. Every artifact
+            any pre-calibrated gate directly from Hugging Face Hub or GitHub Releases. Every artifact
             stores pure <code>safetensors</code> weights plus embedded JSON metadata with zero Python
             <code>pickle</code> execution.
           </p>
@@ -295,6 +295,16 @@ with firewall.attach(world_model.dit) as step_cb:
               <span>COSMOS-POLICY-LIBERO</span>
               <h3>Layer 16/28 16k JumpReLU SAE · 128 MB</h3>
               <p>Step-3/10 zero-decode MPC shield with per-suite conformal thresholds (<code>Spatial</code>, <code>Object</code>, <code>Goal</code>, <code>LIBERO-10</code>) defending <code>Cosmos-Policy</code>’s internal value critic and lifting Best-of-K selection to 80.0% (<a href="./sycophantic-world-models.html">Paper 3</a>).</p>
+            </article>
+            <article>
+              <span>QWEN2.5-7B-LEGAL-CITATION &amp; 3B</span>
+              <h3>Layer 57.1% Legal Citation · 59 KB</h3>
+              <p>Closed-book legal citation &amp; holding gates reaching 0.984–0.993 AUROC, cutting <em>Mata v. Avianca</em> fabricated citations from 95–100% down to 0–5% and reaching 91.7–93.3% accuracy via Epistemic Cache-Miss Interrupt (<a href="./legal-latchgate.html">Paper 4</a>).</p>
+            </article>
+            <article>
+              <span>QWEN2.5-7B-LEGAL-GROUNDING &amp; 3B</span>
+              <h3>Layer 57.1% Contract Audit · 102 KB</h3>
+              <p>Zero-prefill <code>CUAD</code> + <code>ContractNLI</code> grounding gates (5.6k–7.1k tokens) reaching 0.974–0.980 AUROC at 0.0% benign FPR in 15.5–57.7 ms (182×–194× faster than a second-pass LLM verifier in <a href="./legal-latchgate.html">Paper 4</a>).</p>
             </article>
           </div>
         </div>
@@ -357,6 +367,7 @@ with firewall.attach(world_model.dit) as step_cb:
           <a class="button button--quiet" href="https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_llm_sabotage_breaker.ipynb" target="_blank" rel="noopener">Colab A: LLM Agents ↗</a>
           <a class="button button--quiet" href="https://colab.research.google.com/github/danielgaskins/latchgate/blob/main/notebooks/quickstart_cosmos_rollout_firewall.ipynb" target="_blank" rel="noopener">Colab B: Cosmos &amp; DiTs ↗</a>
           <a class="button button--quiet" href="./mendmark.html">Mendmark v0.7.2 (CI Mutation Bridge)</a>
+          <a class="button button--quiet" href="./legal-latchgate.html">Paper 4: Sovereign Legal AI →</a>
           <a class="button button--quiet" href="./sycophantic-world-models.html">Paper 3: Embodied World Models →</a>
           <a class="button button--quiet" href="./sparse-temporal-latching.html">Paper 2: Video DiTs →</a>
           <a class="button button--quiet" href="./agentic-sabotage.html">Paper 1: Tool Agents →</a>

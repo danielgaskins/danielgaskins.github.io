@@ -51,6 +51,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://danielgaskins.com/legal-latchgate.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://danielgaskins.com/lightgbm-model-to-code.html</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>

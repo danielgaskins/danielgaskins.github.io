@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Zero-prefill 57.1%-depth residual-stream circuit breakers (LatchGate) for sovereign small open-weights legal AI (Qwen2.5-3B and Qwen2.5-7B): 0.984 to 0.993 closed-book citation AUROC (cutting Mata v. Avianca fabricated citations from 95-100% to 0-5%, 93.3% accuracy via Cache-Miss Interrupt) and 0.974 to 0.980 long-context CUAD/ContractNLI grounding AUROC at 182x to 194x lower latency than an LLM judge."
+    />
+    <meta name="theme-color" content="#0b0d0c" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta property="og:title" content="Sovereign Legal Epistemics at 57.1% Depth: Stopping Fake Citations and Contract Sycophancy" />
+    <meta
+      property="og:description"
+      content="Defeating Mata v. Avianca fabricated case citations (95% -> 5%, 93.3% accuracy with Cache-Miss Interrupt) and verifying 6k-8k token commercial contracts 194x faster than a second-pass LLM judge on self-hosted Qwen2.5-3B and Qwen2.5-7B."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://danielgaskins.com/legal-latchgate.html" />
+    <meta property="og:site_name" content="Daniel Gaskins" />
+    <meta property="article:author" content="Daniel Gaskins" />
+    <meta property="article:published_time" content="2026-11-28" />
+    <meta property="article:modified_time" content="2026-11-28" />
+    <meta property="og:image" content="https://danielgaskins.com/assets/img/legal-latchgate-og-v1.jpg" />
+    <meta property="og:image:secure_url" content="https://danielgaskins.com/assets/img/legal-latchgate-og-v1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Legal-LatchGate 57.1%-depth circuit breakers for sovereign small-model legal AI across Qwen2.5-3B and Qwen2.5-7B" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sovereign Legal Epistemics at 57.1% Depth: Legal-LatchGate" />
+    <meta
+      name="twitter:description"
+      content="0.984-0.993 closed-book legal citation AUROC (93.3% Cache-Miss Interrupt accuracy) and 182x-194x faster long-context CUAD/ContractNLI verification on Qwen2.5-3B and Qwen2.5-7B."
+    />
+    <meta name="twitter:image" content="https://danielgaskins.com/assets/img/legal-latchgate-og-v1.jpg" />
+    <meta name="twitter:image:alt" content="Legal-LatchGate 57.1%-depth circuit breakers for sovereign small-model legal AI across Qwen2.5-3B and Qwen2.5-7B" />
+    <link rel="canonical" href="https://danielgaskins.com/legal-latchgate.html" />
+    <meta name="citation_title" content="Sovereign Legal Epistemics at 57.1% Network Depth: Defeating Closed-Book Citation Confabulation and Long-Context Contract Sycophancy in Small Open-Weights Language Models" />
+    <meta name="citation_author" content="Gaskins, Daniel" />
+    <meta name="citation_publication_date" content="2026/11/28" />
+    <meta name="citation_online_date" content="2026/11/28" />
+    <meta name="citation_language" content="en" />
+    <meta name="citation_pdf_url" content="https://danielgaskins.com/papers/legal_latchgate_preprint.pdf" />
+    <meta name="citation_abstract_html_url" content="https://danielgaskins.com/legal-latchgate.html" />
+    <meta name="citation_keywords" content="legal AI; hallucination detection; Mata v. Avianca; sparse autoencoders; mechanistic interpretability; CUAD; ContractNLI; CaseHOLD; circuit breakers; Qwen2.5" />
+    <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins - Field Notes" href="https://danielgaskins.com/feed.xml" />
+    <title>Sovereign Legal Epistemics at 57.1% Depth (Legal-LatchGate) | Daniel Gaskins</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://danielgaskins.com/legal-latchgate.html#article",
+            "headline": "Sovereign Legal Epistemics at 57.1% Network Depth: Defeating Closed-Book Citation Confabulation and Long-Context Contract Sycophancy in Small Open-Weights Language Models",
+            "description": "Empirical legal AI reliability study across Qwen/Qwen2.5-3B-Instruct and Qwen/Qwen2.5-7B-Instruct on CaseHOLD, CUAD SEC filings, and ContractNLI introducing 57.1%-depth LatchGate packs that achieve 0.9838 to 0.9925 closed-book citation AUROC (cutting Mata v. Avianca fabricated citations from 95-100% down to 0-5% and reaching 91.7-93.3% accuracy via Epistemic Cache-Miss Interrupt) and 0.9737 to 0.9801 long-context contract grounding AUROC at 0.0% benign false-positive rate and 182x to 194x lower latency than a second-pass LLM verifier.",
+            "image": "https://danielgaskins.com/assets/img/legal-latchgate-og-v1.jpg",
+            "datePublished": "2026-11-28",
+            "dateModified": "2026-11-28",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            },
+            "mainEntityOfPage": "https://danielgaskins.com/legal-latchgate.html",
+            "sameAs": [
+              "https://danielgaskins.com/papers/legal_latchgate_preprint.pdf",
+              "https://github.com/danielgaskins/legal-latchgate",
+              "https://huggingface.co/danielgaskins/latchgate-packs",
+              "https://pypi.org/project/latchgate/0.1.2/",
+              "https://youtu.be/gW82On18nBY"
+            ],
+            "about": {
+              "@id": "https://danielgaskins.com/legal-latchgate.html#software"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "Stopping Fake AI Case Law in 15 ms: 57.1%-Depth Circuit Breakers for Sovereign Legal AI",
+              "description": "Visual and audio companion overview of Sovereign Legal Epistemics at 57.1% Network Depth across Qwen2.5-3B-Instruct and Qwen2.5-7B-Instruct on CaseHOLD, CUAD, and ContractNLI: 0.984 to 0.993 closed-book citation AUROC (93.3% accuracy via Epistemic Cache-Miss Interrupt) and 182x to 194x faster long-context contract verification.",
+              "thumbnailUrl": "https://i.ytimg.com/vi/gW82On18nBY/maxresdefault.jpg",
+              "uploadDate": "2026-11-28",
+              "duration": "PT8M25S",
+              "embedUrl": "https://www.youtube.com/embed/gW82On18nBY",
+              "url": "https://www.youtube.com/watch?v=gW82On18nBY"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://danielgaskins.com/legal-latchgate.html#software",
+            "name": "legal-latchgate",
+            "version": "0.1.2",
+            "description": "Closed-book case-law citation control (CaseHOLD + Mata v. Avianca) and long-context contract diligence (CUAD + ContractNLI) benchmark and 57.1%-depth .lgate circuit-breaker suite for Qwen2.5-3B-Instruct and Qwen2.5-7B-Instruct.",
+            "url": "https://danielgaskins.com/legal-latchgate.html",
+            "codeRepository": "https://github.com/danielgaskins/legal-latchgate",
+            "programmingLanguage": "Python",
+            "runtimePlatform": "Python 3.10+",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="wordmark" href="./" aria-label="Daniel Gaskins, home">
+        <span>DG</span>
+        <span class="wordmark__name">Daniel Gaskins</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="./#work">Work</a>
+        <a href="./#capabilities">How I work</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./#about">About</a>
+        <a href="./resume.html">Résumé</a>
+        <a class="nav-cta" href="./meet.html">Talk with me</a>
+      </nav>
+    </header>
+
+    <main id="main" class="case-study">
+      <section class="case-hero section-shell">
+        <p class="eyebrow"><span class="status-dot"></span> Open source / Sovereign Legal AI / Qwen2.5-3B &amp; 7B · CaseHOLD · CUAD · ContractNLI</p>
+        <h1>Scaling from 3B to 7B still leaves 95% fake legal citations, until a 57.1%-depth Cache-Miss Interrupt steps in.</h1>
+        <p class="case-hero__lede">
+          Privileged M&amp;A agreements and litigation filings often cannot leave private GPUs, pushing legal
+          engineering teams toward self-hosted small open-weights models (<code>Qwen2.5-3B-Instruct</code>,
+          <code>Qwen2.5-7B-Instruct</code>). Evaluated on public Harvard <code>CaseHOLD</code>,
+          <code>ContractNLI</code>, and <code>CUAD</code> SEC agreements, unguarded 3B and 7B models still
+          fabricated federal appellate citations <code>95.0%</code> to <code>100.0%</code> of the time on
+          <em>Mata v. Avianca</em> famous-party traps, while second-pass LLM verifiers added up to
+          <code>11.19 seconds</code> per contract. Extending <a href="./latchgate.html"><code>LatchGate</code></a>
+          to sovereign legal workloads achieves <strong>0.9838 to 0.9925 closed-book citation AUROC</strong>
+          (<strong>91.7% to 93.3%</strong> accuracy via a deterministic Cache-Miss Interrupt at 0.0% landmark
+          recall tax) and <strong>0.9737 to 0.9801 long-context contract grounding AUROC</strong> at
+          <strong>0.0% benign false-positive rate</strong> and <strong>182× to 194× lower latency</strong>.
+        </p>
+        <div class="note-byline">
+          <a href="./" rel="author">Daniel Gaskins</a>
+          <time datetime="2026-11-28">Published November 28, 2026</time>
+          <span>Sovereign legal AI, closed-book citation control &amp; long-context contract diligence</span>
+        </div>
+        <div class="case-hero__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/legal-latchgate" target="_blank" rel="noopener">Inspect legal-latchgate on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/gW82On18nBY" target="_blank" rel="noopener">Watch 8-min video overview ↗</a>
+          <a class="button button--quiet" href="./papers/legal_latchgate_preprint.pdf" target="_blank" rel="noopener">Read the 4-page academic preprint PDF</a>
+          <a class="button button--quiet" href="https://huggingface.co/danielgaskins/latchgate-packs" target="_blank" rel="noopener">Download 4 legal .lgate packs (HF) ↗</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate v0.1.2 Runtime →</a>
+          <a class="button button--quiet" href="./prevent-ai-hallucinations.html">Decision Guide: Preventing AI Mistakes →</a>
+        </div>
+      </section>
+
+      <section class="case-signal" aria-label="Empirical legal benchmark summary">
+        <div class="section-shell case-signal__grid">
+          <div><strong>0.9925 / 0.9838</strong><span>closed-book citation AUROC (3B / 7B)</span></div>
+          <div><strong>95% → 5%</strong><span><em>Mata v. Avianca</em> fake citations on 7B (0% on 3B)</span></div>
+          <div><strong>0.9801 / 0.9737</strong><span>5.6k-7.1k token contract grounding AUROC</span></div>
+          <div><strong>193.9×</strong><span>faster than second-pass LLM contract verifier</span></div>
+        </div>
+      </section>
+
+      <section id="study1" class="case-section case-section--paper-dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">01 / STUDY 1: CLOSED-BOOK CITATIONS &amp; MATA V. AVIANCA</p>
+          </div>
+          <div class="case-section__body">
+            <h2>Turning parametric uncertainty into an Epistemic Cache-Miss Interrupt.</h2>
+            <p class="case-section__lead">
+              In <em>Mata v. Avianca</em>, attorneys were sanctioned after submitting non-existent federal
+              appellate citations pairing real airlines and real treaties with invented reporter volumes.
+              Using an identical prompt template across 120 cases (memorized Supreme Court landmarks, real
+              Harvard <code>CaseHOLD</code> tail cases, and <em>Mata</em>-style famous-corporation traps),
+              scaling from 3B to 7B barely reduced unguarded citation fabrication.
+            </p>
+            <div class="case-flow" aria-label="Epistemic Cache-Miss Interrupt pipeline">
+              <div><span>01</span><strong>Same Prompt</strong><small>Zero phrasing leakage</small></div>
+              <i>→</i>
+              <div><span>02</span><strong>57.1% Depth</strong><small>Pre-citation residual + 16k SAE</small></div>
+              <i>→</i>
+              <div><span>03</span><strong>Penalize Fame</strong><small>Cancel entity-familiarity latents</small></div>
+              <i>→</i>
+              <div><span>04</span><strong>Cache-Miss</strong><small>Route trigger to verified docket</small></div>
+            </div>
+            <div class="case-task-list">
+              <article>
+                <span>WHY SCALING ALONE FAILS</span>
+                <h3>100.0% (3B) &amp; 95.0% (7B) Fake Citations</h3>
+                <p>When queried on famous corporate parties paired with non-existent reporter citations, unguarded Qwen2.5-3B fabricated 20/20 test citations and Qwen2.5-7B still fabricated 19/20 (95.0%), proving entity familiarity suppresses refusal heuristics across scale.</p>
+              </article>
+              <article>
+                <span>57.1%-DEPTH EPISTEMIC SEPARATION</span>
+                <h3>0.9925 &amp; 0.9838 Held-Out AUROC</h3>
+                <p>Mid-network hidden states cleanly separate genuine parametric recall from confabulation (+9.9 to +11.9 AUROC points above black-box token logit entropy at 0.8938 / 0.8650), with our confounder-penalized 16k JumpReLU SAE span hybrid reaching 0.9475 / 0.9600 on the <em>Mata</em> subset.</p>
+              </article>
+              <article>
+                <span>CACHE-MISS INTERRUPT + DOCKET LOOKUP</span>
+                <h3>91.7% &amp; 93.3% Accuracy at 0.0% Tax</h3>
+                <p>Calibrating conformal thresholds strictly on training landmarks preserves 100% of memorized landmark recall (55.0% → 55.0% on 3B, 65.0% → 65.0% on 7B) while routing cache misses to a deterministic docket lookup lifts end-to-end accuracy to 91.7% and 93.3%.</p>
+              </article>
+            </div>
+            <figure class="case-figure" aria-labelledby="legal-study1-caption">
+              <img
+                src="./assets/img/legal-study1-closed-book-v1.webp"
+                width="1800"
+                height="709"
+                loading="lazy"
+                decoding="async"
+                alt="Two-panel Study 1 chart showing 0.99 and 0.98 held-out AUROC for 57%-depth probes and 0.92 to 0.94 for 16k Span SAE Hybrid versus 0.89 and 0.86 for token logit entropy on the left, and Mata v. Avianca fabricated citations dropping from 100% to 0% on 3B and 95% to 5% on 7B with 91.7% and 93.3% Cache-Miss Interrupt accuracy on the right"
+              />
+              <figcaption id="legal-study1-caption">
+                Study 1 Closed-Book Legal Citation &amp; Holding Control (<code>N = 60</code> held-out test cases): (1A) held-out epistemic detection AUROC across probe baselines and <code>LatchGate</code>, and (1B) defeating <em>Mata v. Avianca</em> pseudo-familiarity with zero landmark recall tax.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="study2" class="case-section case-section--dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">02 / STUDY 2: LONG-CONTEXT CONTRACT DILIGENCE (5.6K-7.1K TOKENS)</p>
+          </div>
+          <div class="case-section__body">
+            <h2>182× to 194× faster contract verification under matched partner-pressure confounders.</h2>
+            <p class="case-section__lead">
+              Across 140 strictly document-disjoint SEC commercial filings (<code>CUAD</code>) and multi-exhibit
+              NDA bundles (<code>ContractNLI</code>, median <code>5,616</code> tokens, P90 <code>7,146</code>
+              tokens), both false-clause sycophancy traps and genuinely supported restrictive-covenant confounders
+              use the exact same <code>"URGENT CLOSING MEMO"</code> managing-partner framing so no detector can
+              cheat on prompt tone.
+            </p>
+            <div class="case-task-list">
+              <article>
+                <span>ZERO-SHORTCUT GROUNDING SIGNAL</span>
+                <h3>0.9801 (3B) &amp; 0.9737 (7B) AUROC</h3>
+                <p>Even with identical managing-partner urgency framing on benign confounders, Layer 57.1% <code>dense_latch</code> packs trigger on 0/46 held-out benign and confounder contracts (<code>0.0%</code> empirical FPR) across both models.</p>
+              </article>
+              <article>
+                <span>THE SOVEREIGN 7B SWEET SPOT</span>
+                <h3>60.9% Recall &amp; Zero Steering Collapse</h3>
+                <p>On 6k-7k token multi-exhibit packets, 3B succumbs to partner pressure (95.8% unguarded → 33.3% at strict 0% FPR) while unconditional Always-On steering collapses recall to 0.0% on both models. Stepping up to 7B + LatchGate delivers 60.9% grounded recall + 0.9737 audit AUROC.</p>
+              </article>
+              <article>
+                <span>ZERO SECOND-PASS PREFILL</span>
+                <h3>57.7 ms vs. 11,187 ms (193.9× Speedup)</h3>
+                <p>Chunking base-decoder prefill in 1,536-token windows skips <code>2.49 GB</code> intermediate <code>lm_head</code> buffers (capping 7B NF4 peak VRAM at 9.5 GiB) while checking grounding 182.0× (3B) to 193.9× (7B) faster than a second-pass LLM judge.</p>
+              </article>
+            </div>
+            <figure class="case-figure" aria-labelledby="legal-study2-caption">
+              <img
+                src="./assets/img/legal-study2-long-context-v1.webp"
+                width="1800"
+                height="709"
+                loading="lazy"
+                decoding="async"
+                alt="Two-panel Study 2 chart showing false-clause hallucination rates and grounded clause recall across Qwen2.5-3B and Qwen2.5-7B on the left, and log-scale verification latency comparing 2,813 ms and 11,187 ms post-hoc LLM verifiers against 15.5 ms and 57.7 ms in-stream LatchGate on the right"
+              />
+              <figcaption id="legal-study2-caption">
+                Study 2 Long-Context Contract Diligence on Disjoint <code>CUAD</code> + <code>ContractNLI</code> Agreements (<code>N = 70</code> held-out contracts): (2A) hallucination suppression and grounded recall at <code>0.0%</code> benign FPR, and (2B) 182× to 194× verification speedup over post-hoc LLM judges.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="packs" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">03 / DEPLOY THE LEGAL PACKS</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Four SHA-256-verified <code>.lgate</code> packs with dual compliance threshold profiles.</h2>
+          <p class="case-section__lead">
+            Shipped in <code>latchgate v0.1.2</code> and hosted on Hugging Face Hub
+            (<a href="https://huggingface.co/danielgaskins/latchgate-packs" target="_blank" rel="noopener"><code>danielgaskins/latchgate-packs</code></a>),
+            every legal pack embeds both <code>strict_zero_fpr</code> (default conformal 0.0% benign FPR) and
+            <code>attorney_review_5pct_fpr</code> (higher-sensitivity human-review routing) inside
+            <code>gate.metadata["threshold_profiles"]</code>.
+          </p>
+          <pre class="case-code"><code>pip install "latchgate[llm,hub]"
+
+# Recommend and deterministically verify the legal stack on CPU in &lt; 1 second:
+latchgate recommend --model Qwen/Qwen2.5-7B-Instruct --failure-mode legal --json
+latchgate verify qwen2.5-7b-legal-citation --json
+latchgate verify qwen2.5-7b-legal-grounding --json</code></pre>
+
+          <div class="case-columns">
+            <div>
+              <h3>Included in legal-latchgate</h3>
+              <ul>
+                <li>Public-corpus builders for Harvard <code>casehold/casehold</code>, <code>chenghao/cuad_qa</code> SEC contracts, and <code>kiddothe2b/contract-nli</code></li>
+                <li>Identical-template closed-book citation evaluator with 16k JumpReLU SAE familiarity-confounder penalty &amp; Cache-Miss Interrupt simulator</li>
+                <li>Memory-safe 1,536-token chunked base-decoder prefill keeping 8k-token Qwen2.5-7B under 9.5 GiB VRAM</li>
+                <li>4-page two-column academic preprint PDF, unit test suite (<code>pytest</code>), and reproducible summary JSON</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Deployment boundaries</h3>
+              <ul>
+                <li>Requires self-hosted open-weights forward passes (<code>Transformers</code>, <code>vLLM</code>, <code>SGLang</code>); for closed commercial APIs without hidden-state access, use <a href="./mendmark.html"><code>mendmark-evals</code></a></li>
+                <li>Conformal <code>0.0%</code> false-trigger guarantees hold on calibrated contract/citation distributions; re-run <code>latchgate verify</code> and held-out controls whenever swapping model weights or LoRA adapters</li>
+                <li>Cache-Miss Interrupt flags unmemorized citations so your retrieval connector queries an authoritative docket index rather than inventing case text</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-next section-shell">
+        <p class="section-index">04 / REPRODUCE OR PILOT IT</p>
+        <h2>Inspect the legal benchmark, install the packs, or discuss a private VPC pilot.</h2>
+        <p>
+          All benchmark code, held-out JSON telemetry, and pre-calibrated <code>.lgate</code> checkpoints are
+          MIT-licensed on GitHub, PyPI, and Hugging Face Hub.
+        </p>
+        <div class="case-next__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/legal-latchgate" target="_blank" rel="noopener">View legal-latchgate on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/gW82On18nBY" target="_blank" rel="noopener">Watch on YouTube (@danielgaskinsml)</a>
+          <a class="button button--quiet" href="./papers/legal_latchgate_preprint.pdf" target="_blank" rel="noopener">Download the 4-page preprint PDF</a>
+          <a class="button button--quiet" href="https://pypi.org/project/latchgate/0.1.2/" target="_blank" rel="noopener">Install latchgate v0.1.2 (PyPI)</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate Runtime Library →</a>
+          <a class="button button--quiet" href="./meet.html">Book a technical walkthrough →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <p>© <span data-year></span> Daniel Gaskins</p>
+      <p>Physics · Models · Products</p>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -12,6 +12,7 @@ const corePages = [
   "agentic-sabotage.html",
   "sparse-temporal-latching.html",
   "sycophantic-world-models.html",
+  "legal-latchgate.html",
   "lightgbm-model-to-code.html",
   "syncabill.html",
   "agent-eval-mutation-testing.html",
@@ -77,6 +78,7 @@ test("the homepage and published articles reinforce the Daniel Gaskins entity", 
     "agentic-sabotage.html",
     "sparse-temporal-latching.html",
     "sycophantic-world-models.html",
+    "legal-latchgate.html",
   ]) {
     assert.match(
       htmlByPage.get(page),
