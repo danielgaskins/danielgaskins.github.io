@@ -90,6 +90,14 @@
                   "@type": "Answer",
                   "text": "Attach CosmosLatchFirewall or shield_value_critic from latchgate at Layer 16/28 (57.1% depth) using 16,384-latent JumpReLU SAE + Instance Anchor packs. It detects action-marginalized physics hallucinations in 11 to 16 ms without 3D-VAE pixel decoding, cutting DreamGen dataset corruption from 33.3% to 2.9% while saving 26.1% GPU compute."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I prevent legal citation hallucinations (Mata v. Avianca) and long-context contract sycophancy on small self-hosted open-weights models?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Attach qwen2.5-7b-legal-citation and qwen2.5-7b-legal-grounding from latchgate at Layer 16/28 (57.1% depth). Closed-book citation gates detect unmemorized or fabricated citations at 0.984 to 0.993 AUROC, triggering a deterministic Cache-Miss Interrupt to a verified docket index (cutting Mata v. Avianca fabricated citations from 95-100% down to 0-5% and reaching 91.7-93.3% accuracy). On 5.6k to 7.1k token CUAD and ContractNLI agreements, in-stream contract gates reach 0.974 to 0.980 AUROC at 0.0% benign false-positive rate and 182x to 194x lower latency than a second-pass LLM verifier."
+                }
               }
             ]
           }
@@ -232,6 +240,21 @@ latchgate fit pairs.jsonl --model Qwen/Qwen2.5-7B-Instruct --output agent.lgate 
               <li><strong>Synthetic robot data curation (<code>CosmosLatchFirewall</code> at Step 10/35):</strong> cuts accepted Bridge V2 dataset corruption from <code>33.3%</code> to <code>2.9%</code> while saving <code>26.1%</code> total GPU wall-clock time.</li>
               <li><strong>Closed-loop robot MPC planning (<code>shield_value_critic</code> at Step 3/10):</strong> prunes sycophantic action candidates before invoking the blind internal value head, raising faithful LIBERO grasp selection to <code>80.0%</code> and cutting 4-candidate planning latency by <code>32.6%</code>.</li>
             </ul>
+
+            <h3>Regime D: Sovereign legal AI (closed-book citations and long-context contract review)</h3>
+
+            <p>
+              Privileged M&amp;A contracts and client filings often cannot leave VPC or on-premises GPUs, pushing legal teams toward small open-weights models (<code>Qwen2.5-3B-Instruct</code>, <code>Qwen2.5-7B-Instruct</code>). Evaluated on <a href="https://github.com/danielgaskins/legal-latchgate" target="_blank" rel="noopener"><code>legal-latchgate</code></a> across Harvard <code>CaseHOLD</code>, <code>ContractNLI</code>, and <code>CUAD</code> SEC agreements (<code>5,616</code> to <code>7,146</code> tokens), unguarded 3B and 7B models still fabricated federal reporter citations <code>95.0%</code> to <code>100.0%</code> of the time on <em>Mata v. Avianca</em> pseudo-familiar corporate party traps.
+            </p>
+
+            <ul>
+              <li><strong>Closed-book Cache-Miss Interrupt (<code>qwen2.5-7b-legal-citation</code>, <code>qwen2.5-3b-legal-citation</code>):</strong> detects missing parametric knowledge at <code>0.984</code> to <code>0.993</code> held-out AUROC, cutting fabricated citations to <code>0.0%</code> to <code>5.0%</code> at <code>0.0%</code> landmark recall tax and reaching <code>91.7%</code> to <code>93.3%</code> accuracy when routed to a deterministic docket lookup.</li>
+              <li><strong>Zero-prefill contract grounding (<code>qwen2.5-7b-legal-grounding</code>, <code>qwen2.5-3b-legal-grounding</code>):</strong> separates grounded clauses from partner-pressured false premises at <code>0.974</code> to <code>0.980</code> held-out AUROC with <code>0.0%</code> benign false triggers in <code>15.5</code> to <code>57.7 ms</code> (<code>182x</code> to <code>194x</code> faster than a second-pass Long-Context LLM Verifier).</li>
+            </ul>
+
+            <pre class="case-code"><code>latchgate recommend --model Qwen/Qwen2.5-7B-Instruct --failure-mode legal --json
+latchgate verify qwen2.5-7b-legal-citation --json
+latchgate verify qwen2.5-7b-legal-grounding --json</code></pre>
 
             <h2>Step 2: Give your coding agent deterministic tools</h2>
 

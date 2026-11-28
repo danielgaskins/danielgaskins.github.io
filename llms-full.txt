@@ -79,7 +79,7 @@ with firewall.attach(world_model.dit) as step_cb:
 }
 ```
 
-## 3. Six Official SHA-256-Verified `.lgate` Packs (`danielgaskins/latchgate-packs`)
+## 3. Ten Official SHA-256-Verified `.lgate` Packs (`danielgaskins/latchgate-packs`)
 
 Hosted at `https://huggingface.co/danielgaskins/latchgate-packs` and GitHub Releases (`safetensors` format, zero Python `pickle`):
 
@@ -89,6 +89,10 @@ Hosted at `https://huggingface.co/danielgaskins/latchgate-packs` and GitHub Rele
 4. `ltx-video-0.9.5-drift` (`Lightricks/LTX-Video-0.9.5`, `sae_anchor_latch`, `L16/28 = 57.1%`, `0.9083` AUROC vs `0.3636` dense probe, `11.1 ms` vs `1,209.8 ms` Tweedie VAE)
 5. `cosmos-predict2.5-bridge` (`nvidia/Cosmos-Predict2.5-2B`, `sae_anchor_latch`, `L16/28 = 57.1%`, `0.9861` AUROC, cuts DreamGen corruption `33.3% -> 2.9%`, saves `26.1%` GPU compute)
 6. `cosmos-policy-libero` (`nvidia/Cosmos-Policy-LIBERO-Predict2-2B`, `sae_anchor_latch`, `L16/28 = 57.1%`, `0.7662` AUROC / `0.7925` vs `1.85x` fast motion, lifts Best-of-4 MPC selection to `80.0%` in `6.02 s`)
+7. `qwen2.5-7b-legal-citation` (`Qwen/Qwen2.5-7B-Instruct`, `dense_latch`, `L16/28 = 57.1%`, `0.9838` AUROC, cuts `Mata v. Avianca` fabricated citations `95.0% -> 5.0%`, `93.3%` accuracy with Cache-Miss Interrupt, dual `strict_zero_fpr` + `attorney_review_5pct_fpr` profiles)
+8. `qwen2.5-7b-legal-grounding` (`Qwen/Qwen2.5-7B-Instruct`, `dense_latch`, `L16/28 = 57.1%`, `0.9737` AUROC on `5.6k-7.1k` token `CUAD` + `ContractNLI` contracts, `0.0%` benign FPR, `57.7 ms` vs `11,187 ms` post-hoc LLM verifier = `193.9x` speedup)
+9. `qwen2.5-3b-legal-citation` (`Qwen/Qwen2.5-3B-Instruct`, `dense_latch`, `L21/36 = 58.3%`, `0.9925` AUROC, cuts `Mata v. Avianca` fabricated citations `100.0% -> 0.0%`, `91.7%` accuracy with Cache-Miss Interrupt)
+10. `qwen2.5-3b-legal-grounding` (`Qwen/Qwen2.5-3B-Instruct`, `dense_latch`, `L21/36 = 58.3%`, `0.9801` AUROC on `5.6k-7.1k` token contracts, cuts partner-pressured false-clause hallucinations `95.8% -> 33.3%` at `0.0%` benign FPR, `182.0x` speedup over second-pass verifier; benchmark repo: `https://github.com/danielgaskins/legal-latchgate`)
 
 ## 4. Explicit Limitations & Deployment Boundaries
 
