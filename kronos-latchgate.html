@@ -38,10 +38,15 @@
     <meta name="citation_author" content="Gaskins, Daniel" />
     <meta name="citation_publication_date" content="2026/11/30" />
     <meta name="citation_online_date" content="2026/11/30" />
+    <meta name="citation_technical_report_institution" content="Daniel Gaskins Research" />
     <meta name="citation_language" content="en" />
     <meta name="citation_pdf_url" content="https://danielgaskins.com/papers/kronos_latchgate_preprint.pdf" />
     <meta name="citation_abstract_html_url" content="https://danielgaskins.com/kronos-latchgate.html" />
     <meta name="citation_keywords" content="time-series foundation models; Kronos; Chronos-T5; sycophancy; sparse autoencoders; mechanistic interpretability; SR 11-7; Grossman-Stiglitz equilibrium; CBOE implied volatility" />
+    <meta name="DC.title" content="Apophenic Sycophancy and the Grossman-Stiglitz Boundary: Mid-Network Epistemic Gating Across Time-Series Foundation Models" />
+    <meta name="DC.creator" content="Gaskins, Daniel" />
+    <meta name="DC.issued" content="2026-11-30" />
+    <meta name="DC.identifier" content="https://danielgaskins.com/papers/kronos_latchgate_preprint.pdf" />
     <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins - Field Notes" href="https://danielgaskins.com/feed.xml" />
     <title>Promptless Sycophancy &amp; the Grossman-Stiglitz Boundary (Kronos-LatchGate) | Daniel Gaskins</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -91,7 +96,7 @@
             },
             "video": {
               "@type": "VideoObject",
-              "name": "Promptless AI Sycophancy at 16x-88x Null: Time-Series Foundation Models & the 1.00 bps Maker Wall",
+              "name": "Why Time-Series AI Hallucinates Trends in Pure Noise: Kronos, Chronos-T5 & 57.1% Circuit Breakers",
               "description": "Visual and audio companion overview of Apophenic Sycophancy and the Grossman-Stiglitz Boundary across NeoQuasar/Kronos (24.7M/102.3M) and Amazon Chronos-T5 (46M/200M): R^2 = 67.6% quantization snap-back, opposite-polarity GARCH(1,1) martingale hallucinations at 16x to 88x null without RLHF or language prompts, 99.7% to 100% mid-network LatchGate surrogate rejection, 0.6080 CBOE IV straddle AUROC, and the 1.010 bps vs 1.000 bps VIP maker equilibrium.",
               "thumbnailUrl": "https://i.ytimg.com/vi/1H6ZuczmKB0/maxresdefault.jpg",
               "uploadDate": "2026-11-30",
@@ -182,6 +187,33 @@
           <div><strong>67.6% R²</strong><span>5m forecast variance leaked by static quantization rounding</span></div>
           <div><strong>0.9975</strong><span>58%-depth regime vs. GARCH surrogate AUROC (Kronos-base)</span></div>
           <div><strong>+1.010 bps</strong><span>1m Crypto gross edge vs. 1.000 bps VIP maker fee (p = 0.0185)</span></div>
+        </div>
+      </section>
+
+      <section id="abstract" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">00 / ACADEMIC PREPRINT, ABSTRACT &amp; CITATION</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Apophenic Sycophancy and the Grossman-Stiglitz Boundary: Mid-Network Epistemic Gating Across Time-Series Foundation Models</h2>
+          <p class="case-section__lead">
+            <strong>Author:</strong> Daniel Gaskins · <strong>Published:</strong> November 30, 2026 ·
+            <a href="./papers/kronos_latchgate_preprint.pdf" target="_blank" rel="noopener">Download 6-Page Preprint PDF</a> ·
+            <a href="https://github.com/danielgaskins/kronos-latchgate" target="_blank" rel="noopener">GitHub Repository</a> ·
+            <a href="https://youtu.be/1H6ZuczmKB0" target="_blank" rel="noopener">YouTube Overview</a>
+          </p>
+          <p>
+            <strong>Abstract.</strong> Foundation-model sycophancy is commonly attributed to RLHF preference tuning or leading user prompts. We test whether purely numerical autoregressive Time-Series Foundation Models (TSFMs), operating with zero natural-language prompt, exhibit analogous hallucinated conviction across distinct model families and global market microstructures. Evaluating decoder-only <code>BSQ</code>-tokenized <code>NeoQuasar/Kronos</code> (24.7M and 102.3M, frozen 2025-09-09) alongside encoder-decoder uniform-bin <code>amazon/chronos-t5</code> (46M and 200M, post-2025-11-21 commit) across more than 225,000 strictly post-freeze walk-forward windows through 2026-11-27 spanning ten market structures and five horizons (<code>1d</code>, <code>4h</code>, <code>1h</code>, <code>5m</code>, <code>1m</code>), we establish five findings. First, discretized price tokenization induces a universal quantization snap-back bug in both <code>BSQ</code> (r = 0.61 to 0.82, R² = 67.6% at 5m) and <code>MeanScaleUniformBins</code> (r = 0.14 to 0.59 from 1d to 1h). Second, on exact zero-alpha GARCH(1,1) Rademacher martingales, both architectures hallucinate conviction at 16× to 88× theoretical null rates, projecting opposite corpus priors onto pure noise: K-line <code>Kronos</code> hallucinates contrarian mean-reversion (r = -0.39 to -0.64, worsening from 24.7M to 102.3M), whereas general-domain <code>Chronos-T5</code> hallucinates momentum continuation (r = +0.45 to +0.47), rendering output Monte Carlo |μ|/σ anti-predictive (-30% to -111% CRPS degradation at Cal-Q99). Third, mid-network <code>LatchGate</code> (50% to 62.5% depth 8× JumpReLU SAEs) rejects 99.7% to 100.0% of <code>Kronos</code> martingale hallucinations and lifts 1h ETF CRPS skill above random walk for both <code>Kronos-base</code> (-3.58% → +5.46%) and <code>Chronos-T5-base</code> (-10.25% → +0.98%, 53.62% directional hit rate, p = 0.0480). Fourth, global regulatory, volatility, and volume controls show zero post-freeze cross-sectional alpha on T+1 Chinese CSI-300 A-shares (IC = -0.0187), 0.6080 AUROC on underlying CBOE IV straddles (-0.145 → +2.385 Gross Sharpe, -22.28% → -9.14% max drawdown), superiority of 1h ^VIX &lt; ^VIX3M contango (+16.16%) over neural VIX ETP timing, and 57.44% hourly gated hit rate (p = 0.0040) on volume-bearing CME FX futures vs. 51.51% on zero-volume OTC Spot FX. Fifth, across continuous 1m orderbooks (Stocks, ETFs, Binance Spot Crypto), <code>LatchGate</code> surfaces statistically significant 1-bar gross directional coherence (55.3% to 56.0% hit rate, +2.20 to +2.79 bps on US Stocks 1m; 53.83% hit rate, +1.010 bps gross on Crypto 1m, p = 0.0185), matching Binance's 1.000 bps VIP maker fee to within +0.010 bps while remaining bounded by 4.0 to 8.0 bps retail taker walls, confirming the Grossman-Stiglitz information equilibrium on single-bar horizons.
+          </p>
+          <pre class="case-code"><code>@techreport{gaskins2026kronoslatchgate,
+  title       = {Apophenic Sycophancy and the Grossman-Stiglitz Boundary: Mid-Network Epistemic Gating Across Time-Series Foundation Models},
+  author      = {Gaskins, Daniel},
+  year        = {2026},
+  month       = nov,
+  institution = {Daniel Gaskins Research},
+  url         = {https://danielgaskins.com/kronos-latchgate.html},
+  note        = {Preprint PDF: https://danielgaskins.com/papers/kronos_latchgate_preprint.pdf}
+}</code></pre>
         </div>
       </section>
 
