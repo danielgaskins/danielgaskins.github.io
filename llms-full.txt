@@ -94,6 +94,8 @@ Hosted at `https://huggingface.co/danielgaskins/latchgate-packs` and GitHub Rele
 9. `qwen2.5-3b-legal-citation` (`Qwen/Qwen2.5-3B-Instruct`, `dense_latch`, `L21/36 = 58.3%`, `0.9925` AUROC, cuts `Mata v. Avianca` fabricated citations `100.0% -> 0.0%`, `91.7%` accuracy with Cache-Miss Interrupt)
 10. `qwen2.5-3b-legal-grounding` (`Qwen/Qwen2.5-3B-Instruct`, `dense_latch`, `L21/36 = 58.3%`, `0.9801` AUROC on `5.6k-7.1k` token contracts, cuts partner-pressured false-clause hallucinations `95.8% -> 33.3%` at `0.0%` benign FPR, `182.0x` speedup over second-pass verifier; benchmark repo: `https://github.com/danielgaskins/legal-latchgate`)
 
+Time-Series Foundation Model (`NeoQuasar/Kronos` `24.7M/102.3M`, `Amazon Chronos-T5` `46M/200M`) `SR 11-7` epistemic calibration compilers, bar-`t` quantization snap-back debiasers, and GARCH(1,1) Rademacher-martingale surrogate harnesses (`99.7%-100%` surrogate rejection, `0.6080` CBOE `IV` straddle AUROC, `+1.010 bps` vs `1.000 bps` `1m` VIP maker equilibrium) are provided in `https://github.com/danielgaskins/kronos-latchgate` (`https://danielgaskins.com/kronos-latchgate.html`).
+
 ## 4. Explicit Limitations & Deployment Boundaries
 
 - White-box residual hooks (`latchgate`) require local model execution (`Transformers`, `vLLM` with `enforce_eager=True` for dynamic steering/abort, `SGLang`, `Diffusers`, `Cosmos`).

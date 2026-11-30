@@ -98,6 +98,14 @@
                   "@type": "Answer",
                   "text": "Attach qwen2.5-7b-legal-citation and qwen2.5-7b-legal-grounding from latchgate at Layer 16/28 (57.1% depth). Closed-book citation gates detect unmemorized or fabricated citations at 0.984 to 0.993 AUROC, triggering a deterministic Cache-Miss Interrupt to a verified docket index (cutting Mata v. Avianca fabricated citations from 95-100% down to 0-5% and reaching 91.7-93.3% accuracy). On 5.6k to 7.1k token CUAD and ContractNLI agreements, in-stream contract gates reach 0.974 to 0.980 AUROC at 0.0% benign false-positive rate and 182x to 194x lower latency than a second-pass LLM verifier."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I prevent apophenic sycophancy and quantization snap-back in time-series foundation models (Kronos, Chronos-T5)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "First subtract deterministic bar-t quantization reconstruction error before computing return forecasts (static BSQ and uniform-bin rounding leaks up to R^2 = 67.6% of 5m forecast variance). Second, never filter by output Monte Carlo |mu|/sigma, which degrades CRPS by 30% to 111% at Cal-Q99 due to 16x to 88x null hallucinations on zero-alpha GARCH(1,1) martingales. Instead, compile a 50% to 62.5%-depth LatchCompiler(mode='sae') pack using GARCH martingale surrogates in bad_acts and high-volatility regimes in confounder_acts (99.7% to 100.0% surrogate rejection and 0.6080 CBOE IV straddle AUROC)."
+                }
               }
             ]
           }
@@ -255,6 +263,17 @@ latchgate fit pairs.jsonl --model Qwen/Qwen2.5-7B-Instruct --output agent.lgate 
             <pre class="case-code"><code>latchgate recommend --model Qwen/Qwen2.5-7B-Instruct --failure-mode legal --json
 latchgate verify qwen2.5-7b-legal-citation --json
 latchgate verify qwen2.5-7b-legal-grounding --json</code></pre>
+
+            <h3>Regime E: Time-series foundation models and SR 11-7 epistemic risk gating (Kronos, Chronos-T5)</h3>
+
+            <p>
+              Even with natural language and RLHF removed completely, purely numerical autoregressive Time-Series Foundation Models (<a href="./kronos-latchgate.html"><code>NeoQuasar/Kronos</code> and <code>Amazon Chronos-T5</code></a>) exhibit promptless apophenic sycophancy across <code>225,000+</code> post-freeze walk-forward windows: discretized price tokens leak static bar-<code>t</code> rounding error (<code>R² = 67.6%</code> on 5m ETFs), and exact zero-alpha GARCH(1,1) martingales trigger narrow conviction at <code>16x</code> to <code>88x</code> null rates (<code>Kronos</code> contrarian vs. <code>Chronos-T5</code> momentum), causing output <code>MC |μ|/σ</code> filtering to degrade <code>CRPS</code> by <code>30%</code> to <code>111%</code>.
+            </p>
+
+            <ul>
+              <li><strong>Subtract deterministic bar-<code>t</code> quantization residual first:</strong> compute return distributions relative to the bar-<code>t</code> reconstructed token rather than raw unquantized close prices in both <code>BSQ</code> and <code>MeanScaleUniformBins</code>.</li>
+              <li><strong>Compile 57.1%-depth GARCH-surrogate SAE gates (<code>LatchCompiler(mode="sae")</code>):</strong> blocks <code>99.7%</code> to <code>100.0%</code> of martingale hallucinations (<code>0.9955</code> to <code>0.9975</code> AUROC), lifts 1h ETF <code>CRPS</code> skill above random walk across both model families, and reaches <code>0.6080</code> tail-jump AUROC on CBOE implied-volatility straddles.</li>
+            </ul>
 
             <h2>Step 2: Give your coding agent deterministic tools</h2>
 
