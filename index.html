@@ -592,6 +592,37 @@
             <div class="work-card__rail">
               <div class="work-card__number">09</div>
               <div class="work-card__proof">
+                <strong>41.7%</strong>
+                <span>ID &amp; OOD solve (p = .0006)</span>
+              </div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span>2026 / OPEN SOURCE RESEARCH</span>
+                <span>VERIFIABLE RL CODING AGENTS (GRPO / RLVR)</span>
+              </div>
+              <h3>RLVR Dual-LoRA Subspace Routing</h3>
+              <p>
+                Across 5,040 <code>GRPO</code> rollouts on <code>Qwen2.5-Coder-3B-Instruct</code> over the
+                280-task <code>SWE-Loophole-RLVR</code> benchmark, penalizing a 0.9994-AUROC 57.1%-depth probe
+                inverts <code>FrozenAUROC</code> to 0.277 (Neural Goodharting) and collapses genuine coding
+                accuracy by 50% (0.0% OOD). Shunting anomalous positive-proxy gradients into a disposable
+                <code>LoRA_sink</code> adapter cuts cumulative exploits by 31.0% vs. CoT penalties while
+                lifting both ID and unseen OOD solve rates to 41.7%.
+              </p>
+              <ul class="tag-list" aria-label="RLVR Dual-LoRA Subspace Routing areas">
+                <li>RLVR / GRPO</li><li>Gradient Routing</li><li>Neural Goodharting</li><li>Qwen2.5-Coder</li>
+              </ul>
+            </div>
+            <a class="work-card__link" href="./rlvr-latent-obfuscation.html" aria-label="Read the RLVR Dual-LoRA Subspace Routing study">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
+            </a>
+          </article>
+
+          <article class="work-card work-card--artifact" data-reveal>
+            <div class="work-card__rail">
+              <div class="work-card__number">10</div>
+              <div class="work-card__proof">
                 <strong>1e−12</strong>
                 <span>cross-runtime parity</span>
               </div>
@@ -618,7 +649,7 @@
 
           <article class="work-card work-card--no-link" data-reveal>
             <div class="work-card__rail">
-              <div class="work-card__number">10</div>
+              <div class="work-card__number">11</div>
               <div class="work-card__proof">
                 <strong>CV + OCR</strong>
                 <span>structured title extraction</span>
@@ -643,7 +674,7 @@
 
           <article class="work-card" data-reveal>
             <div class="work-card__rail">
-              <div class="work-card__number">11</div>
+              <div class="work-card__number">12</div>
               <div class="work-card__proof">
                 <strong>CLIP + API</strong>
                 <span>live retail operations</span>
@@ -819,6 +850,13 @@
           <div id="publications" style="margin-top: 2rem;">
             <h3 style="font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem;">Selected Research Preprints (2026)</h3>
             <ol style="padding-left: 1.25rem; display: grid; gap: 0.65rem; font-size: 0.94rem; line-height: 1.5;">
+              <li>
+                <strong>Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents</strong> · Daniel Gaskins (2026) ·
+                <a href="./rlvr-latent-obfuscation.html">Abstract</a> ·
+                <a href="./papers/rlvr_latent_obfuscation_preprint.pdf">PDF</a> ·
+                <a href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">Code</a> ·
+                <a href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">Video</a>
+              </li>
               <li>
                 <strong>Apophenic Sycophancy and the Grossman-Stiglitz Boundary: Mid-Network Epistemic Gating Across Time-Series Foundation Models</strong> · Daniel Gaskins (2026) ·
                 <a href="./kronos-latchgate.html">Abstract</a> ·

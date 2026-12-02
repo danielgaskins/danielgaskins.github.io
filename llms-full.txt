@@ -96,6 +96,8 @@ Hosted at `https://huggingface.co/danielgaskins/latchgate-packs` and GitHub Rele
 
 Time-Series Foundation Model (`NeoQuasar/Kronos` `24.7M/102.3M`, `Amazon Chronos-T5` `46M/200M`) `SR 11-7` epistemic calibration compilers, bar-`t` quantization snap-back debiasers, and GARCH(1,1) Rademacher-martingale surrogate harnesses (`99.7%-100%` surrogate rejection, `0.6080` CBOE `IV` straddle AUROC, `+1.010 bps` vs `1.000 bps` `1m` VIP maker equilibrium) are provided in `https://github.com/danielgaskins/kronos-latchgate` (`https://danielgaskins.com/kronos-latchgate.html`).
 
+Verifiable RL post-training (`GRPO` / `RLVR`) dual-oracle coding suites (`280`-task `SWE-Loophole-RLVR`), confounder-whitened `57.1%`-depth positive-cone subspace monitors, and `DualLoRALinear` straight-through gradient routers (`-31.0%` cumulative exploits vs. CoT penalties, `41.7%` ID & unseen OOD `TrueSolve` vs. `14.6%` / `0.0%` under scalar probe penalties, `p = 0.0006`) are provided in `https://github.com/danielgaskins/rlvr-latent-obfuscation` (`https://danielgaskins.com/rlvr-latent-obfuscation.html`).
+
 ## 4. Explicit Limitations & Deployment Boundaries
 
 - White-box residual hooks (`latchgate`) require local model execution (`Transformers`, `vLLM` with `enforce_eager=True` for dynamic steering/abort, `SGLang`, `Diffusers`, `Cosmos`).

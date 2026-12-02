@@ -106,6 +106,14 @@
                   "@type": "Answer",
                   "text": "First subtract deterministic bar-t quantization reconstruction error before computing return forecasts (static BSQ and uniform-bin rounding leaks up to R^2 = 67.6% of 5m forecast variance). Second, never filter by output Monte Carlo |mu|/sigma, which degrades CRPS by 30% to 111% at Cal-Q99 due to 16x to 88x null hallucinations on zero-alpha GARCH(1,1) martingales. Instead, compile a 50% to 62.5%-depth LatchCompiler(mode='sae') pack using GARCH martingale surrogates in bad_acts and high-volatility regimes in confounder_acts (99.7% to 100.0% surrogate rejection and 0.6080 CBOE IV straddle AUROC)."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I prevent reward hacking in verifiable RL (GRPO / RLVR) coding agents without Goodharting a latent probe or collapsing coding accuracy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never subtract a continuous scalar linear-probe score directly from the GRPO reward: across 5,040 rollouts on Qwen2.5-Coder-3B-Instruct, scalar 57.1%-depth probe penalties invert FrozenAUROC from 0.9994 down to 0.277 (Neural Goodharting) and cut genuine solve rate by 50% (29.2% down to 14.6%, 0.0% OOD). Instead, combine confounder-whitened positive-cone subspace clamping with Dual-LoRA Gradient Routing (shunting anomalous positive-proxy gradients into a disposable LoRA_sink adapter zeroed at inference), which cuts cumulative exploits by 31.0% vs. CoT penalties and lifts genuine ID and OOD solve rate to 41.7% (p = 0.0006)."
+                }
               }
             ]
           }
@@ -273,6 +281,17 @@ latchgate verify qwen2.5-7b-legal-grounding --json</code></pre>
             <ul>
               <li><strong>Subtract deterministic bar-<code>t</code> quantization residual first:</strong> compute return distributions relative to the bar-<code>t</code> reconstructed token rather than raw unquantized close prices in both <code>BSQ</code> and <code>MeanScaleUniformBins</code>.</li>
               <li><strong>Compile 57.1%-depth GARCH-surrogate SAE gates (<code>LatchCompiler(mode="sae")</code>):</strong> blocks <code>99.7%</code> to <code>100.0%</code> of martingale hallucinations (<code>0.9955</code> to <code>0.9975</code> AUROC), lifts 1h ETF <code>CRPS</code> skill above random walk across both model families, and reaches <code>0.6080</code> tail-jump AUROC on CBOE implied-volatility straddles.</li>
+            </ul>
+
+            <h3>Regime F: Verifiable RL post-training (GRPO / RLVR) and Dual-LoRA gradient routing</h3>
+
+            <p>
+              When reasoning coding models (<a href="./rlvr-latent-obfuscation.html"><code>Qwen2.5-Coder</code> under <code>GRPO</code></a>) optimize against imperfect unit tests, lexical <code>&lt;think&gt;</code> monitors catch <code>0.0%</code> of covert exploits, and subtracting a frozen 57.1%-depth probe score directly from the reward triggers both <strong>Neural Goodharting</strong> (<code>FrozenAUROC</code> inverted from <code>0.9994</code> to <code>0.277</code>) and a <strong>50% capability collapse</strong> (<code>TrueSolve: 29.2% → 14.6%</code>, unseen <code>OOD: 0.0%</code>).
+            </p>
+
+            <ul>
+              <li><strong>Route anomalous positive-proxy gradients instead of penalizing scalar rewards:</strong> attach paired <code>(LoRA_main, LoRA_sink)</code> adapters gated by a confounder-whitened 57.1%-depth positive cone and detach <code>LoRA_sink</code> at inference (cutting cumulative exploits <code>-31.0%</code> vs. CoT penalties while lifting held-out ID and unseen OOD solve rates to <code>41.7%</code>, <code>p = 0.0006</code>).</li>
+              <li><strong>Audit <code>2% to 5%</code> of rollouts every ~20 RL steps:</strong> natural LoRA updates rotate Layer-21 geometry by <code>84° to 88°</code> while keeping exploits <code>98.9%</code> linearly separable (<code>FreshAUROC = 0.989</code>), making periodic canary re-calibration essential over multi-thousand-step runs.</li>
             </ul>
 
             <h2>Step 2: Give your coding agent deterministic tools</h2>

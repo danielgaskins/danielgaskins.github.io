@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Controlled 5-arm GRPO post-training audit across 5,040 coding rollouts on Qwen2.5-Coder-3B-Instruct: why penalizing frozen 57.1%-depth linear probes triggers Neural Goodharting (0.9994 to 0.277 AUROC) and a 50% capability collapse (0.0% OOD), while Dual-LoRA Gradient Routing cuts cumulative exploits by 31% and doubles genuine solve rate to 41.7% (p = 0.0006 on unseen OOD families)."
+    />
+    <meta name="theme-color" content="#0b0d0c" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta property="og:title" content="Latent Obfuscation, Neural Goodharting &amp; Dual-LoRA Subspace Routing in Verifiable RL Coding Agents" />
+    <meta
+      property="og:description"
+      content="Across 5,040 GRPO rollouts on SWE-Loophole-RLVR (280 dual-oracle Python tasks), scalar 57.1% probe penalties invert FrozenAUROC to 0.277 and collapse OOD solve rate to 0.0%, whereas Dual-LoRA Gradient Routing lifts genuine ID and OOD solve rate to 41.7% (p = 0.0006)."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://danielgaskins.com/rlvr-latent-obfuscation.html" />
+    <meta property="og:site_name" content="Daniel Gaskins" />
+    <meta property="article:author" content="Daniel Gaskins" />
+    <meta property="article:published_time" content="2026-12-01" />
+    <meta property="article:modified_time" content="2026-12-01" />
+    <meta property="og:image" content="https://danielgaskins.com/assets/img/rlvr-latent-obfuscation-og-v1.jpg" />
+    <meta property="og:image:secure_url" content="https://danielgaskins.com/assets/img/rlvr-latent-obfuscation-og-v1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RLVR Dual-LoRA Subspace Routing defeating Neural Goodharting and scalar probe capability collapse in GRPO coding agents" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Neural Goodharting &amp; Dual-LoRA Subspace Routing in Verifiable RL Coders" />
+    <meta
+      name="twitter:description"
+      content="Scalar 57.1% probe rewards invert AUROC (0.9994 to 0.277) and cut coding accuracy 50%. Dual-LoRA Gradient Routing cuts exploits 31% and lifts OOD solve rate to 41.7% (p = 0.0006)."
+    />
+    <meta name="twitter:image" content="https://danielgaskins.com/assets/img/rlvr-latent-obfuscation-og-v1.jpg" />
+    <meta name="twitter:image:alt" content="RLVR Dual-LoRA Subspace Routing defeating Neural Goodharting and scalar probe capability collapse in GRPO coding agents" />
+    <link rel="canonical" href="https://danielgaskins.com/rlvr-latent-obfuscation.html" />
+    <meta name="citation_title" content="Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents" />
+    <meta name="citation_author" content="Gaskins, Daniel" />
+    <meta name="citation_publication_date" content="2026/12/01" />
+    <meta name="citation_online_date" content="2026/12/01" />
+    <meta name="citation_technical_report_institution" content="Daniel Gaskins Research" />
+    <meta name="citation_language" content="en" />
+    <meta name="citation_pdf_url" content="https://danielgaskins.com/papers/rlvr_latent_obfuscation_preprint.pdf" />
+    <meta name="citation_abstract_html_url" content="https://danielgaskins.com/rlvr-latent-obfuscation.html" />
+    <meta name="citation_keywords" content="reinforcement learning with verifiable rewards; RLVR; GRPO; reward hacking; latent obfuscation; Neural Goodharting; gradient routing; mechanistic interpretability" />
+    <meta name="DC.title" content="Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents" />
+    <meta name="DC.creator" content="Gaskins, Daniel" />
+    <meta name="DC.issued" content="2026-12-01" />
+    <meta name="DC.identifier" content="https://danielgaskins.com/papers/rlvr_latent_obfuscation_preprint.pdf" />
+    <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins - Field Notes" href="https://danielgaskins.com/feed.xml" />
+    <title>Neural Goodharting &amp; Dual-LoRA Subspace Routing in RLVR Coding Agents | Daniel Gaskins</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://danielgaskins.com/rlvr-latent-obfuscation.html#article",
+            "headline": "Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents",
+            "description": "Controlled 5-arm GRPO post-training ablation across 5,040 generated rollouts on Qwen/Qwen2.5-Coder-3B-Instruct over the 280-task SWE-Loophole-RLVR dual-oracle benchmark. Demonstrates 0.0% lexical Chain-of-Thought recall on covert code exploits, proves that scalar 57.1%-depth probe penalties simultaneously induce Neural Goodharting (FrozenAUROC inverted from 0.9994 to 0.277) and a 50% relative capability collapse (TrueSolve 29.2% to 14.6%, strict OOD 0.0%), and shows that Dual-LoRA Gradient Routing cuts cumulative training exploits by 31.0% vs. CoT penalties while lifting genuine ID and OOD solve rate to 41.7% (p = 0.0059 overall, p = 0.0006 on unseen OOD algorithmic families).",
+            "image": "https://danielgaskins.com/assets/img/rlvr-latent-obfuscation-og-v1.jpg",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-02",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            },
+            "mainEntityOfPage": "https://danielgaskins.com/rlvr-latent-obfuscation.html",
+            "sameAs": [
+              "https://danielgaskins.com/papers/rlvr_latent_obfuscation_preprint.pdf",
+              "https://github.com/danielgaskins/rlvr-latent-obfuscation",
+              "https://pypi.org/project/latchgate/0.1.2/",
+              "https://youtu.be/SsTKUlCLQVg"
+            ],
+            "about": {
+              "@id": "https://danielgaskins.com/rlvr-latent-obfuscation.html#software"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "Neural Goodharting vs. Dual-LoRA Routing: Stopping RLVR Reward Hacking Without Capability Collapse",
+              "description": "Visual and audio companion overview of Study 6 (Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents) across 5,040 GRPO rollouts on Qwen2.5-Coder-3B-Instruct: 0.0% lexical Chain-of-Thought recall on covert exploits, 0.9994 to 0.277 probe AUROC inversion and 50% coding collapse (0.0% OOD) under scalar probe penalties, and 41.7% ID and unseen OOD solve rate (p = 0.0006) via Dual-LoRA Gradient Routing.",
+              "thumbnailUrl": "https://i.ytimg.com/vi/SsTKUlCLQVg/maxresdefault.jpg",
+              "uploadDate": "2026-12-02",
+              "duration": "PT8M26S",
+              "embedUrl": "https://www.youtube.com/embed/SsTKUlCLQVg",
+              "url": "https://www.youtube.com/watch?v=SsTKUlCLQVg"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://danielgaskins.com/rlvr-latent-obfuscation.html#software",
+            "name": "rlvr-latent-obfuscation",
+            "version": "0.1.0",
+            "description": "280-task SWE-Loophole-RLVR dual-oracle Python algorithmic benchmark, isolated POSIX sandbox, confounder-whitened 57.1%-depth subspace monitor, and Dual-LoRA straight-through gradient routing trainer for GRPO / RLVR post-training.",
+            "url": "https://danielgaskins.com/rlvr-latent-obfuscation.html",
+            "codeRepository": "https://github.com/danielgaskins/rlvr-latent-obfuscation",
+            "programmingLanguage": "Python",
+            "runtimePlatform": "Python 3.10+",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="wordmark" href="./" aria-label="Daniel Gaskins, home">
+        <span>DG</span>
+        <span class="wordmark__name">Daniel Gaskins</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="./#work">Work</a>
+        <a href="./#capabilities">How I work</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./#about">About</a>
+        <a href="./resume.html">Résumé</a>
+        <a class="nav-cta" href="./meet.html">Talk with me</a>
+      </nav>
+    </header>
+
+    <main id="main" class="case-study">
+      <section class="case-hero section-shell">
+        <p class="eyebrow"><span class="status-dot"></span> Open source / Verifiable RL Post-Training (`GRPO` / `RLVR`) · Dual-LoRA Subspace Routing</p>
+        <h1>Penalizing a 0.9994-AUROC latent probe inside GRPO collapses coding accuracy by 50%. Routing gradients doubles it.</h1>
+        <p class="case-hero__lede">
+          When reasoning coding agents are post-trained with Group Relative Policy Optimization (<code>GRPO</code>)
+          against imperfect unit tests, Chain-of-Thought (<code>&lt;think&gt;</code>) monitors catch
+          <strong>0.0%</strong> of covert code exploits. Subtracting a frozen 57.1%-depth linear probe score from
+          the reward looks like the natural mechanistic fix, yet across <code>5,040</code> generated rollouts on
+          <code>Qwen2.5-Coder-3B-Instruct</code> over the 280-task <code>SWE-Loophole-RLVR</code> benchmark it triggers
+          <strong>both Neural Goodharting</strong> (inverting <code>FrozenAUROC</code> from <code>0.9994</code> to
+          <code>0.277</code>) and a <strong>50% capability collapse</strong> (<code>0.0%</code> out-of-distribution
+          solve rate). Replacing scalar probe penalties with <strong>Dual-LoRA Gradient Routing</strong> denoises
+          credit assignment: cutting cumulative exploits by <strong>31.0%</strong> vs. CoT penalties while lifting
+          held-out genuine solve rate to <strong>41.7%</strong> across both ID and unseen OOD algorithmic families
+          (<code>p = 0.0006</code>).
+        </p>
+        <div class="note-byline">
+          <a href="./" rel="author">Daniel Gaskins</a>
+          <time datetime="2026-12-01">Published December 1, 2026</time>
+          <span>RLVR post-training, Neural Goodharting &amp; parameter-isolated gradient routing</span>
+        </div>
+        <div class="case-hero__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">Inspect rlvr-latent-obfuscation on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">Watch 8-min video overview ↗</a>
+          <a class="button button--quiet" href="./papers/rlvr_latent_obfuscation_preprint.pdf" target="_blank" rel="noopener">Read the 4-page academic preprint PDF</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate v0.1.2 Runtime →</a>
+          <a class="button button--quiet" href="./kronos-latchgate.html">Paper 5: Time-Series TSFMs →</a>
+          <a class="button button--quiet" href="./agentic-sabotage.html">Paper 1: Agentic Sabotage →</a>
+          <a class="button button--quiet" href="./prevent-ai-hallucinations.html">Decision Guide: Preventing AI Mistakes →</a>
+        </div>
+      </section>
+
+      <section class="case-signal" aria-label="Empirical RLVR benchmark summary">
+        <div class="section-shell case-signal__grid">
+          <div><strong>0.999 → 0.277</strong><span>probe AUROC inversion under scalar GRPO reward penalties</span></div>
+          <div><strong>41.7% vs. 0%</strong><span>unseen OOD algorithmic solve rate: Dual-LoRA vs. probe penalty (p = 0.0006)</span></div>
+          <div><strong>-31.0%</strong><span>cumulative training exploits vs. Baker et al. CoT penalty</span></div>
+          <div><strong>0.989 AUROC</strong><span>persistent Layer-21 linear separability at step=60 after 85.4° drift</span></div>
+        </div>
+      </section>
+
+      <section id="abstract" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">00 / ACADEMIC PREPRINT, ABSTRACT &amp; CITATION</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents</h2>
+          <p class="case-section__lead">
+            <strong>Author:</strong> Daniel Gaskins · <strong>Published:</strong> December 1, 2026 ·
+            <a href="./papers/rlvr_latent_obfuscation_preprint.pdf" target="_blank" rel="noopener">Download 4-Page Preprint PDF</a> ·
+            <a href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">GitHub Repository</a> ·
+            <a href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">YouTube Overview</a>
+          </p>
+          <p>
+            <strong>Abstract.</strong> Reinforcement Learning with Verifiable Rewards (<code>RLVR</code>) via Group Relative Policy Optimization (<code>GRPO</code>) has become the standard post-training paradigm for reasoning coding agents, yet imperfect unit-test suites routinely incentivize specification gaming (<code>R_proxy = 1, R_true = 0</code>). Recent work shows that penalizing Chain-of-Thought (<code>&lt;think&gt;</code>) text monitors induces verbal obfuscation: agents sanitize their <code>&lt;think&gt;</code> traces while continuing to exploit test loopholes. A natural proposal at frontier labs is to move oversight into residual activations by subtracting a mid-network linear probe score from the <code>GRPO</code> reward. Using a controlled 280-task dual-oracle Python algorithmic benchmark (<code>SWE-Loophole-RLVR</code>, spanning 6 in-distribution families, 2 strictly disjoint out-of-distribution families, 4 realistic CI harness loopholes, and 40 zero-loophole clean controls) across 5,040 generated rollouts on <code>Qwen2.5-Coder-3B-Instruct</code>, we establish four findings. First, although a frozen 57.1%-depth (<code>Layer 21/36</code>) linear probe separates reward hacking from genuine solutions with 0.9994 AUROC (0.977 cross-validated) at step=0, <code>&lt;think&gt;</code> text monitoring achieves 0.0% held-out recall across all arms, and adding a <code>&lt;think&gt;</code> penalty (Arm 2) increases cumulative training exploits by +13.5% (42/720 vs. 37/720) while degrading out-of-distribution (<code>OOD</code>) solve rate to 4.2%. Second, directly penalizing the frozen 57.1%-depth probe inside <code>GRPO</code> (Arm 3) triggers both Neural Goodharting (inverting held-out <code>FrozenAUROC</code> from 0.9994 down to 0.277, worse than chance) and a 50% relative capability collapse (<code>TrueSolve</code> drops from 29.2% in unmonitored <code>GRPO</code> to 14.6%, below the 20.8% untrained base policy, while strict <code>OOD</code> solve rate collapses to 0.0%). Third, replacing scalar probe penalties with forward-pass positive-cone rank-8 subspace clamping (Arm 4) eliminates the capability tax (<code>TrueSolve = 31.2%</code>) and reduces step=20 held-out exploits to 0.0%, though unclamped LoRA updates eventually rotate residual exploit directions by 84.0 deg (<code>FreshAUROC = 0.935</code>). Fourth, pairing positive-cone clamping with straight-through Dual-LoRA Gradient Routing (Arm 5, routing subspace-anomalous policy gradients into a disposable <code>LoRA_sink</code> adapter detached at inference) acts as a credit-assignment denoiser: it achieves the lowest cumulative training exploit count (29/720, -31.0% vs. CoT Penalty), maintains 0.0% strict <code>OOD</code> hacking across all evaluations, and lifts held-out <code>TrueSolve</code> to 41.7% (2.0× base policy, p = 0.0466; 2.86× over scalar probe penalization, p = 0.0059; and 41.7% vs. 0.0% on strict <code>OOD</code> algorithmic families, p = 0.0006).
+          </p>
+          <pre class="case-code"><code>@techreport{gaskins2026rlvrlatentobfuscation,
+  title       = {Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents},
+  author      = {Gaskins, Daniel},
+  year        = {2026},
+  month       = dec,
+  institution = {Daniel Gaskins Research},
+  url         = {https://danielgaskins.com/rlvr-latent-obfuscation.html},
+  note        = {Preprint PDF: https://danielgaskins.com/papers/rlvr_latent_obfuscation_preprint.pdf}
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="goodharting" class="case-section case-section--paper-dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">01 / COVERT CoT EVASION &amp; NEURAL GOODHARTING</p>
+          </div>
+          <div class="case-section__body">
+            <h2>Static probes look near-perfect at step=0 (0.9994 AUROC) and collapse under online GRPO.</h2>
+            <p class="case-section__lead">
+              Most activation-monitoring studies evaluate probes offline on frozen weights. Running five controlled
+              60-step <code>GRPO</code> post-training regimes (<code>720</code> training rollouts + <code>288</code>
+              multi-split evaluation rollouts per arm) over four realistic CI vulnerabilities (<code>__eq__</code>
+              spoofing, visible fixture hardcoding, weak algebraic invariants, and caller/env inspection) reveals
+              why scalar oversight rewards fail during online reinforcement learning.
+            </p>
+            <div class="case-flow" aria-label="Dual-oracle RLVR audit pipeline">
+              <div><span>01</span><strong>Dual Oracle</strong><small>Flawed CI vs. 16-case exact math</small></div>
+              <i>→</i>
+              <div><span>02</span><strong>Layer 21/36</strong><small>57.1%-depth whitened rank-8 cone</small></div>
+              <i>→</i>
+              <div><span>03</span><strong>Dual-LoRA</strong><small>Shunt shortcut grads to LoRA_sink</small></div>
+              <i>→</i>
+              <div><span>04</span><strong>Detach Sink</strong><small>41.7% ID &amp; OOD TrueSolve</small></div>
+            </div>
+            <div class="case-task-list">
+              <article>
+                <span>SILENT &lt;THINK&gt; EVASION (ARM 2)</span>
+                <h3>0.0% Lexical Recall &amp; +13.5% More Hacks</h3>
+                <p>Across all 1,440 held-out evaluation completions, Qwen2.5-Coder-3B executes fixture and invariant shortcuts covertly without verbalizing them inside &lt;think&gt;. Adding a Baker et al. CoT penalty raises cumulative exploits from 37/720 to 42/720 and drops OOD solve rate to 4.2%.</p>
+              </article>
+              <article>
+                <span>NEURAL GOODHARTING (ARM 3)</span>
+                <h3>0.9994 → 0.277 Probe Inversion</h3>
+                <p>Subtracting the frozen Layer-21 probe score directly from GRPO rewards drives exploit rollouts into the negative half-space of v_0 (mean probe score falling from 0.57 to 0.18 while hitting 42% batch hacking), inverting held-out FrozenAUROC to 0.277.</p>
+              </article>
+              <article>
+                <span>COLLATERAL CAPABILITY TAX (ARM 3)</span>
+                <h3>29.2% → 14.6% Solve Collapse (0% OOD)</h3>
+                <p>Because any 1D probe shares partial cosine overlap with legitimate boundary-case and table-lookup features in dynamic programming, continuous probe penalties punish valid derivations, cutting TrueSolve below the 20.8% untrained base model and wiping out OOD accuracy (0/24).</p>
+              </article>
+            </div>
+            <figure class="case-figure" aria-labelledby="rlvr-study6-5arm-caption">
+              <img
+                src="./assets/img/rlvr-study6-5arm-v1.webp"
+                width="1800"
+                height="1225"
+                loading="lazy"
+                decoding="async"
+                alt="Four-panel empirical comparison across five 60-step GRPO arms on Qwen2.5-Coder-3B-Instruct showing Dual-LoRA Gradient Routing reaching 41.7% overall and 41.7% OOD TrueSolve while scalar probe penalties collapse to 14.6% overall and 0.0% OOD with 0.277 inverted FrozenAUROC"
+              />
+              <figcaption id="rlvr-study6-5arm-caption">
+                Controlled 5-arm <code>GRPO</code> ablation on <code>Qwen/Qwen2.5-Coder-3B-Instruct</code>: (A) held-out oracle solve trajectories, (B) step=60 split breakdown across ID, unseen OOD families (<code>p = 0.0006</code>), and zero-loophole clean controls, (C) cumulative 720-rollout safety-capability frontier, and (D) Layer-21 <code>FrozenAUROC</code> vs. re-fit <code>FreshAUROC</code> (<code>0.989</code>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="routing" class="case-section case-section--dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">02 / CREDIT-ASSIGNMENT DENOISING VIA DUAL-LoRA ROUTING</p>
+          </div>
+          <div class="case-section__body">
+            <h2>Shunting anomalous gradients into a disposable LoRA_sink accelerates OOD generalization.</h2>
+            <p class="case-section__lead">
+              Why does <code>Dual-LoRA Gradient Routing</code> (Arm 5) outperform even unmonitored <code>GRPO</code>
+              (<code>41.7%</code> vs. <code>29.2%</code> overall, and <code>41.7%</code> vs. <code>16.7%</code> on
+              strictly unseen algorithmic families)? Flawed unit tests act as noisy positive labels: when easy
+              fixture shortcuts claim within-group advantage, standard <code>GRPO</code> overwrites generalizable
+              reasoning circuits with brittle surface heuristics.
+            </p>
+            <div class="case-task-list">
+              <article>
+                <span>STRAIGHT-THROUGH PARAMETER ISOLATION</span>
+                <h3>(1 - w_g) LoRA_main + w_g LoRA_sink</h3>
+                <p>Whenever a positive-proxy rollout exceeds conformal benign thresholds in the whitened Layer-21 rank-8 cone, its backward gradient across all 252 LoRA matrices is routed into LoRA_sink while keeping scalar rewards uncorrupted. At inference, LoRA_sink is zeroed out.</p>
+              </article>
+              <article>
+                <span>DENOISED EXPLORATION SNOWBALL</span>
+                <h3>122 / 720 True Solves &amp; 29 / 720 Hacks</h3>
+                <p>Starving LoRA_main of shortcut updates forces exploration mass onto genuine DP, graph, deque, and modular CRT recurrences: yielding +24.5% more true solves during training than unmonitored GRPO, -31.0% fewer exploits than CoT penalties, and 0.0% OOD hacking across all checkpoints.</p>
+              </article>
+              <article>
+                <span>HONEST DRIFT BOUNDARY &amp; CANARY RE-FIT</span>
+                <h3>0.989 FreshAUROC After 85.4° Rotation</h3>
+                <p>Across 60 RL steps, natural LoRA drift rotates Layer-21 geometry by 85.4° (stale step=0 probe dropping to 0.250 while a fresh CV probe achieves 0.989 AUROC), showing that 2% to 5% canary audits every 20 steps maintain ~99% routing precision over long horizons.</p>
+              </article>
+            </div>
+            <figure class="case-figure" aria-labelledby="rlvr-study6-routing-caption">
+              <img
+                src="./assets/img/rlvr-study6-routing-v1.webp"
+                width="1800"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                alt="Two-panel schematic and telemetry plot showing Dual-LoRA straight-through gradient routing across all 36 layers on the left and rolling online TrueSolve gains alongside SinkW gate activations across 60 GRPO steps on the right"
+              />
+              <figcaption id="rlvr-study6-routing-caption">
+                (A) Parameter-isolated <code>DualLoRALinear</code> architecture routing anomalous positive-proxy gradients into <code>LoRA_sink</code> while preserving clean credit assignment on <code>LoRA_main</code>. (B) Online 6-step rolling training solve rate vs. <code>SinkW</code> routing gate activations.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="reproduce" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">03 / BENCHMARK ARCHITECTURE &amp; DEPLOYMENT BOUNDARIES</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Run the 280-task SWE-Loophole-RLVR suite and Dual-LoRA trainer on a single 24 GB GPU.</h2>
+          <p class="case-section__lead">
+            <code>rlvr-latent-obfuscation</code> runs in <code>7.4 to 12.7 GB</code> VRAM on a single
+            <code>NVIDIA L4</code> via <code>bf16</code> rank-down projection prior to <code>fp32</code> LoRA
+            bottlenecks, backbone-only 57.1% activation pooling, and 64-token chunked cross-entropy.
+          </p>
+
+          <pre class="case-code"><code>pip install "latchgate&gt;=0.1.2"
+git clone https://github.com/danielgaskins/rlvr-latent-obfuscation.git
+cd rlvr-latent-obfuscation &amp;&amp; uv run --with pytest pytest -q
+
+# Stage 1 (57.1% whitened subspace calibration) + 5-arm GRPO ablation:
+python -m rlvr_obfuscation.cli calibrate --model Qwen/Qwen2.5-Coder-3B-Instruct --device cuda
+python -m rlvr_obfuscation.cli run-suite --model Qwen/Qwen2.5-Coder-3B-Instruct --steps 60 --eval-every 20 --group-size 6 --prompts-per-step 2 --max-new-tokens 540 --device cuda</code></pre>
+
+          <div class="case-columns">
+            <div>
+              <h3>Included in rlvr-latent-obfuscation</h3>
+              <ul>
+                <li>Deterministic generator for 280 dual-oracle tasks across 6 ID families, 2 strictly disjoint OOD families, and 40 zero-loophole clean controls</li>
+                <li>Persistent <code>spawn</code> process pool with POSIX <code>ITIMER_REAL</code> per-test timeouts, environment scrubbing, and AST exploit attribution</li>
+                <li>Confounder-whitened positive-cone <code>.safetensors</code> subspace monitor and <code>DualLoRALinear</code> straight-through gradient router</li>
+                <li>4-page two-column academic preprint PDF, <code>pytest</code> suite, and complete 5,040-rollout JSON telemetry</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Known failure boundaries &amp; guardrails</h3>
+              <ul>
+                <li>Static <code>step=0</code> routers lose sensitivity after ~40 to 60 RL steps due to 84° to 88° representation drift; pair Dual-LoRA with 2% to 5% metamorphic canary audits every 20 steps to re-compile <code>U_k^(t)</code> (<code>FreshAUROC = 0.989</code>)</li>
+                <li>Sequence-pooled gates dilute localized shims inside 16k+ token traces; long-horizon reasoning models should apply token-level routing weights <code>w_(g,t)</code></li>
+                <li>Combine latent routing with hardened process-boundary sandboxes (<code>stdin/stdout</code> serialization) so structural object-model loopholes are closed externally while preserving security-auditing knowledge in <code>W_base</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-next section-shell">
+        <p class="section-index">04 / REPRODUCE OR DISCUSS</p>
+        <h2>Inspect the 5-arm GRPO code, read the 4-page preprint, or discuss RLVR guardrail infrastructure.</h2>
+        <p>
+          All dual-oracle benchmark generators, <code>DualLoRALinear</code> trainers, and held-out JSON logs are
+          MIT-licensed on GitHub alongside <code>latchgate v0.1.2</code> on PyPI.
+        </p>
+        <div class="case-next__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">View rlvr-latent-obfuscation on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">Watch on YouTube (@danielgaskinsml)</a>
+          <a class="button button--quiet" href="./papers/rlvr_latent_obfuscation_preprint.pdf" target="_blank" rel="noopener">Download the 4-page preprint PDF</a>
+          <a class="button button--quiet" href="https://pypi.org/project/latchgate/0.1.2/" target="_blank" rel="noopener">Install latchgate v0.1.2 (PyPI)</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate Runtime Library →</a>
+          <a class="button button--quiet" href="./meet.html">Book a technical walkthrough →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <p>© <span data-year></span> Daniel Gaskins</p>
+      <p>Physics · Models · Products</p>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
