@@ -15,6 +15,7 @@ const corePages = [
   "legal-latchgate.html",
   "kronos-latchgate.html",
   "rlvr-latent-obfuscation.html",
+  "sinkroute.html",
   "lightgbm-model-to-code.html",
   "syncabill.html",
   "agent-eval-mutation-testing.html",
@@ -83,6 +84,7 @@ test("the homepage and published articles reinforce the Daniel Gaskins entity", 
     "legal-latchgate.html",
     "kronos-latchgate.html",
     "rlvr-latent-obfuscation.html",
+    "sinkroute.html",
   ]) {
     assert.match(
       htmlByPage.get(page),

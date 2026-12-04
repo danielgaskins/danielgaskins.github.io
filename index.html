@@ -623,6 +623,37 @@
             <div class="work-card__rail">
               <div class="work-card__number">10</div>
               <div class="work-card__proof">
+                <strong>87.5%</strong>
+                <span>7B OOD &amp; L27 MoE peak</span>
+              </div>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span>2026 / OPEN SOURCE PyPI LIBRARY (v0.1.0)</span>
+                <span>DENSE SCALE &amp; 128-EXPERT MoE SINK ROUTING</span>
+              </div>
+              <h3>SinkRoute: Co-Evolving Dual-LoRA &amp; MoE Sink Experts</h3>
+              <p>
+                Across 5 dense and fine-grained <code>MoE</code> models (<code>1.5B</code> to <code>30.5B</code>
+                <code>Qwen3-30B-A3B</code> with 128 experts), <code>SinkRoute v0.1.0</code> tracks 2× faster
+                <code>7B</code> orthogonal drift via 5% metamorphic canaries to reach 56.2% overall / 87.5% OOD
+                <code>TrueSolve</code> (<code>p = 0.0067</code>), reveals global peak 128-expert routing divergence at
+                <code>Layer 27/48</code> (57.3% depth), cuts <code>OLMoE-64E</code> hacks 50%, and lifts
+                <code>Qwen3-30B</code> genuine solves +57.7% over native expert quarantine.
+              </p>
+              <ul class="tag-list" aria-label="SinkRoute areas">
+                <li>SinkRoute v0.1.0</li><li>128-Expert MoE</li><li>Triton INT4 GEMV</li><li>Qwen3-30B-A3B</li>
+              </ul>
+            </div>
+            <a class="work-card__link" href="./sinkroute.html" aria-label="Read the SinkRoute v0.1.0 scaling and MoE study">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
+            </a>
+          </article>
+
+          <article class="work-card work-card--artifact" data-reveal>
+            <div class="work-card__rail">
+              <div class="work-card__number">11</div>
+              <div class="work-card__proof">
                 <strong>1e−12</strong>
                 <span>cross-runtime parity</span>
               </div>
@@ -649,7 +680,7 @@
 
           <article class="work-card work-card--no-link" data-reveal>
             <div class="work-card__rail">
-              <div class="work-card__number">11</div>
+              <div class="work-card__number">12</div>
               <div class="work-card__proof">
                 <strong>CV + OCR</strong>
                 <span>structured title extraction</span>
@@ -674,7 +705,7 @@
 
           <article class="work-card" data-reveal>
             <div class="work-card__rail">
-              <div class="work-card__number">12</div>
+              <div class="work-card__number">13</div>
               <div class="work-card__proof">
                 <strong>CLIP + API</strong>
                 <span>live retail operations</span>
@@ -850,6 +881,12 @@
           <div id="publications" style="margin-top: 2rem;">
             <h3 style="font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem;">Selected Research Preprints (2026)</h3>
             <ol style="padding-left: 1.25rem; display: grid; gap: 0.65rem; font-size: 0.94rem; line-height: 1.5;">
+              <li id="pub-sinkroute">
+                <strong>Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents</strong> · Daniel Gaskins (2026) ·
+                <a href="./sinkroute.html">Abstract</a> ·
+                <a href="./papers/sinkroute_scaling_moe_preprint.pdf">PDF</a> ·
+                <a href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">Code</a>
+              </li>
               <li>
                 <strong>Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents</strong> · Daniel Gaskins (2026) ·
                 <a href="./rlvr-latent-obfuscation.html">Abstract</a> ·

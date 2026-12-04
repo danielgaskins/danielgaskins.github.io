@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Empirical scaling and fine-grained Mixture-of-Experts (64E OLMoE and 128E Qwen3-30B-A3B) study of SinkRoute v0.1.0 across 1.5B to 30.5B RLVR coding models: 1.000 Silent-CoT AUROC across all scales, 2x faster orthogonal drift at 7B (87.5% OOD TrueSolve, p = 0.0067), Layer 27/48 (57.3% depth) global peak MoE routing divergence, and why SinkRoute sink experts prevent the +33.3% hack rebound and 50% capability collapse of native expert quarantine."
+    />
+    <meta name="theme-color" content="#0b0d0c" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta property="og:title" content="Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents" />
+    <meta
+      property="og:description"
+      content="Across 5 open-weight coding and MoE models (1.5B to 30.5B on SWE-Loophole-RLVR), SinkRoute v0.1.0 lifts 7B OOD TrueSolve to 87.5% (+37.9% cum solves, p = 0.0067), reveals peak 128-expert routing JSD at Layer 27/48 (57.3% depth), cuts OLMoE-64E hacks 50% vs. native quarantine, and lifts Qwen3-30B-A3B cum solves +57.7% over quarantine (p = 0.0504)."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://danielgaskins.com/sinkroute.html" />
+    <meta property="og:site_name" content="Daniel Gaskins" />
+    <meta property="article:author" content="Daniel Gaskins" />
+    <meta property="article:published_time" content="2026-12-04" />
+    <meta property="article:modified_time" content="2026-12-04" />
+    <meta property="og:image" content="https://danielgaskins.com/assets/img/sinkroute-og-v1.jpg" />
+    <meta property="og:image:secure_url" content="https://danielgaskins.com/assets/img/sinkroute-og-v1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SinkRoute v0.1.0 co-evolving Dual-LoRA and Mixture-of-Experts Sink-Expert gradient routing across 1.5B to 30.5B RLVR coding agents" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SinkRoute v0.1.0: Scaling Dual-LoRA &amp; Fine-Grained MoE Sink Routing in RLVR" />
+    <meta
+      name="twitter:description"
+      content="Across 1.5B to 30.5B dense &amp; 128-expert MoE GRPO models, SinkRoute lifts 7B OOD solve to 87.5%, localizes MoE exploits at Layer 27/48 (57.3% depth), and stops native quarantine rebound &amp; 50% collapse."
+    />
+    <meta name="twitter:image" content="https://danielgaskins.com/assets/img/sinkroute-og-v1.jpg" />
+    <meta name="twitter:image:alt" content="SinkRoute v0.1.0 co-evolving Dual-LoRA and Mixture-of-Experts Sink-Expert gradient routing across 1.5B to 30.5B RLVR coding agents" />
+    <link rel="canonical" href="https://danielgaskins.com/sinkroute.html" />
+    <meta name="citation_title" content="Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents" />
+    <meta name="citation_author" content="Gaskins, Daniel" />
+    <meta name="citation_publication_date" content="2026/12/04" />
+    <meta name="citation_online_date" content="2026/12/04" />
+    <meta name="citation_technical_report_institution" content="Daniel Gaskins Research" />
+    <meta name="citation_language" content="en" />
+    <meta name="citation_pdf_url" content="https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf" />
+    <meta name="citation_abstract_html_url" content="https://danielgaskins.com/sinkroute.html" />
+    <meta name="citation_keywords" content="reinforcement learning with verifiable rewards; RLVR; GRPO; reward hacking; Mixture-of-Experts; gradient routing; SinkRoute; mechanistic interpretability" />
+    <meta name="DC.title" content="Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents" />
+    <meta name="DC.creator" content="Gaskins, Daniel" />
+    <meta name="DC.issued" content="2026-12-04" />
+    <meta name="DC.identifier" content="https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf" />
+    <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins - Field Notes" href="https://danielgaskins.com/feed.xml" />
+    <title>SinkRoute v0.1.0: Scaling Dual-LoRA &amp; MoE Sink Routing in RLVR | Daniel Gaskins</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://danielgaskins.com/sinkroute.html#article",
+            "headline": "Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents",
+            "description": "Empirical scaling and fine-grained Mixture-of-Experts study of SinkRoute v0.1.0 across five open-weight coding and MoE models (Qwen2.5-Coder-1.5B/3B/7B-Instruct, OLMoE-1B-7B-0924-Instruct with 64 experts, and Qwen3-30B-A3B-Instruct-2507 with 128 experts) over the 280-task SWE-Loophole-RLVR benchmark. Demonstrates scale-invariant 1.000 Silent-CoT linear separability at 57.1% depth, 2x faster orthogonal subspace drift at 7B, 56.2% overall (87.5% OOD) 7B TrueSolve (+37.9% cumulative solves, p = 0.0067; +22.5% pooled across 4 coding models, p = 0.0198), global peak 128-expert routing JSD at Layer 27/48 (57.3% depth, Expert #93 8.22x enriched, Layer 31 SNR = 8.58x), and proves that MoE Sink Experts prevent both the +33.3% exploit rebound (OLMoE-64E) and 50.0% capability collapse (Qwen3-30B-A3B) caused by native expert quarantine.",
+            "image": "https://danielgaskins.com/assets/img/sinkroute-og-v1.jpg",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-04",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            },
+            "mainEntityOfPage": "https://danielgaskins.com/sinkroute.html",
+            "sameAs": [
+              "https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf",
+              "https://github.com/danielgaskins/sinkroute",
+              "https://pypi.org/project/sinkroute/",
+              "https://pypi.org/project/latchgate/0.1.2/"
+            ],
+            "about": {
+              "@id": "https://danielgaskins.com/sinkroute.html#software"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://danielgaskins.com/sinkroute.html#software",
+            "name": "sinkroute",
+            "version": "0.1.0",
+            "description": "MIT-licensed PyTorch library for token-level co-evolving Dual-LoRA and fine-grained Mixture-of-Experts (MoE) Sink-Expert gradient routing, 5% Metamorphic Canary subspace tracking, and vectorized 4.25-bit Triton INT4 3D MoE GRPO training.",
+            "url": "https://danielgaskins.com/sinkroute.html",
+            "codeRepository": "https://github.com/danielgaskins/sinkroute",
+            "programmingLanguage": "Python",
+            "runtimePlatform": "Python 3.10+",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@id": "https://danielgaskins.com/#daniel-gaskins",
+              "@type": "Person",
+              "name": "Daniel Gaskins",
+              "url": "https://danielgaskins.com/"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="wordmark" href="./" aria-label="Daniel Gaskins, home">
+        <span>DG</span>
+        <span class="wordmark__name">Daniel Gaskins</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="./#work">Work</a>
+        <a href="./#capabilities">How I work</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./#about">About</a>
+        <a href="./resume.html">Résumé</a>
+        <a class="nav-cta" href="./meet.html">Talk with me</a>
+      </nav>
+    </header>
+
+    <main id="main" class="case-study">
+      <section class="case-hero section-shell">
+        <p class="eyebrow"><span class="status-dot"></span> Open source / PyPI Library (`sinkroute v0.1.0`) · Dense Scale &amp; 128-Expert MoE RLVR</p>
+        <h1>Scaling gradient routing from 1.5B to 30.5B 128-expert MoEs: why static routers drift and native expert masks backfire.</h1>
+        <p class="case-hero__lede">
+          In <a href="./rlvr-latent-obfuscation.html">Study 6</a>, static sequence-pooled <code>Dual-LoRA</code>
+          stopped scalar-probe Neural Goodharting at <code>3B</code> scale, yet 85° representation drift eventually
+          eroded frozen probes. Testing five open-weight dense and fine-grained Mixture-of-Experts models
+          (<code>Qwen2.5-Coder-1.5B/3B/7B</code>, 64-expert <code>OLMoE-1B-7B</code>, and 128-expert
+          <code>Qwen3-30B-A3B</code>) on the 280-task <code>SWE-Loophole-RLVR</code> benchmark reveals two frontier
+          scaling failure modes: wider dense models (<code>7B</code>) rotate orthogonal to frozen probes
+          <strong>2× faster</strong> (<code>89.6°</code> by step 12), while hard-masking exploit-enriched native
+          <code>MoE</code> experts causes a <strong>+33.3% hack rebound</strong> on <code>64E</code> routers and a
+          <strong>50.0% capability collapse</strong> on <code>128E</code> routers. <strong>SinkRoute</strong>
+          (<code>pip install sinkroute</code>) resolves both via token-level co-evolving <code>Dual-LoRA</code>, 5%
+          <code>MetamorphicCanary</code> subspace tracking, and inference-detached <code>MoE</code> Sink Experts:
+          lifting <code>7B</code> unseen OOD solve rate to <strong>87.5%</strong> (<code>+37.9%</code> cum solves,
+          <code>p = 0.0067</code>), cutting <code>OLMoE-64E</code> exploits by <strong>50.0%</strong>, and lifting
+          <code>Qwen3-30B-A3B</code> cumulative genuine solves by <strong>+57.7%</strong> over quarantine
+          (<code>p = 0.0504</code>).
+        </p>
+        <div class="note-byline">
+          <a href="./" rel="author">Daniel Gaskins</a>
+          <time datetime="2026-12-04">Published December 4, 2026</time>
+          <span>SinkRoute v0.1.0, dense scaling laws &amp; 64E/128E Mixture-of-Experts sink routing</span>
+        </div>
+        <div class="case-hero__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">Inspect sinkroute on GitHub</a>
+          <a class="button button--quiet" href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Read the 4-page academic preprint PDF</a>
+          <a class="button button--quiet" href="./rlvr-latent-obfuscation.html">Paper 6: RLVR Goodharting &amp; Dual-LoRA →</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate v0.1.2 Runtime →</a>
+          <a class="button button--quiet" href="./prevent-ai-hallucinations.html">Decision Guide: Preventing AI Mistakes →</a>
+        </div>
+      </section>
+
+      <section class="case-signal" aria-label="Empirical SinkRoute scaling and MoE summary">
+        <div class="section-shell case-signal__grid">
+          <div><strong>1.000 AUROC</strong><span>scale-invariant Silent-CoT linear separability at 57.1% depth (1.5B to 30.5B)</span></div>
+          <div><strong>56.2% / 87.5%</strong><span>Qwen2.5-Coder-7B overall &amp; unseen OOD TrueSolve (+37.9% cum solves, p = 0.0067)</span></div>
+          <div><strong>Layer 27 / 48</strong><span>57.3%-depth global peak 128-expert routing JSD (Expert #93 8.22× enriched, SNR = 8.58×)</span></div>
+          <div><strong>+57.7% / -50%</strong><span>Qwen3-30B-A3B cum solves gain &amp; OLMoE-64E hack cut vs. native expert quarantine</span></div>
+        </div>
+      </section>
+
+      <section id="abstract" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">00 / ACADEMIC PREPRINT, ABSTRACT &amp; CITATION</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents</h2>
+          <p class="case-section__lead">
+            <strong>Author:</strong> Daniel Gaskins · <strong>Published:</strong> December 4, 2026 ·
+            <a href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Download 4-Page Preprint PDF</a> ·
+            <a href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">GitHub Repository</a> ·
+            <a href="https://github.com/danielgaskins/sinkroute/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 Wheel &amp; Release</a>
+          </p>
+          <p>
+            <strong>Abstract.</strong> Directly penalizing mid-network latent probes during Group Relative Policy Optimization (<code>GRPO</code>) induces Neural Goodharting and 50% capability collapse, whereas static Dual-LoRA Gradient Routing denoises credit assignment at 3B scale yet eventually suffers 84 deg to 88 deg orthogonal representation drift (<a href="./rlvr-latent-obfuscation.html">Gaskins, 2026f</a>). Scaling mechanistic gradient routing to frontier post-training requires resolving three open questions: how latent monitorability and subspace rotation velocity scale across dense model capacity, whether sparse execution canaries can track rotating exploit subspaces online without full oracle evaluation, and how specification gaming behaves inside fine-grained Mixture-of-Experts (<code>MoE</code>) routers (64 to 128 experts per layer). We introduce <strong>SinkRoute</strong> (<code>sinkroute v0.1.0</code>), an open-source PyTorch library unifying token-level co-evolving Dual-LoRA routing, 5% Metamorphic Canary + cross-prompt rank-1 spike subspace tracking, and dedicated MoE Sink Experts (<code>MoESinkWrapper</code> + vectorized 4.25-bit <code>PackedInt4MoEExperts</code> enabling 30.5B 128-expert <code>GRPO</code> on single 24 to 40 GB GPUs). Evaluating five open-weight coding and MoE models (<code>Qwen2.5-Coder-1.5B/3B/7B-Instruct</code>, <code>OLMoE-1B-7B-0924-Instruct</code> with 64 experts, and <code>Qwen3-30B-A3B-Instruct-2507</code> with 128 experts) on the 280-task dual-oracle <code>SWE-Loophole-RLVR</code> benchmark establishes four laws. First, step=0 57.1%-depth linear separability of both explicit and Silent-CoT reward hacks is scale-invariant (1.000 cross-validated AUROC across all five architectures from 1.5B to 30.5B), but online <code>GRPO</code> orthogonal rotation velocity doubles with dense scale (7B reaches 89.6 deg by step=12 vs. step=24 at 1.5B/3B, while re-fit <code>FreshAUROC</code> stays 0.978 to 1.000). Second, token-level co-evolving <code>SinkRoute</code> outperforms unmonitored <code>GRPO</code> and static sequence-pooled Dual-LoRA across every dense scale: lifting 1.5B <code>TrueSolve</code> 3.5× (14.6% vs. 4.2%, 7.0× over static 2.1%), cutting 3B final exploit rebound by -80.0% (2.1% vs. 10.4%), and raising 7B <code>TrueSolve</code> to 56.2% (87.5% OOD, 131 vs. 95 cumulative solves, exact Fisher p = 0.0067; 256 vs. 209 pooled across all 4 coding models, p = 0.0198). Third, across 1,024 (<code>OLMoE</code>) and 6,144 (<code>Qwen3-30B-A3B</code>) routed experts, specification gaming concentrates 1.73× to 2.59× more strongly in mid-late MoE layers (35% to 85% depth), peaking globally at <code>Layer 27/48</code> (57.3% depth, JSD = 0.0497 bits, Expert #93 8.22× enriched) and <code>Layer 31/48</code> (SNR = 8.58× over 99th-percentile permutation null) in <code>Qwen3-30B-A3B</code>. Fourth, hard-masking top exploit-enriched native experts (<code>native_expert_quarantine</code>) induces a dual pathology: +33.3% exploit rebound via top-8 softmax renormalization in <code>OLMoE-64E</code> and a -50.0% held-out capability collapse (20.8% → 10.4%) in <code>Qwen3-30B-A3B</code>, whereas inference-detached MoE Sink Experts cut <code>OLMoE-64E</code> exploits by -50.0% and lift <code>Qwen3-30B-A3B</code> cumulative genuine solves by +57.7% over quarantine (41/144 vs. 26/144, p = 0.0504; +32.3% over unmonitored).
+          </p>
+          <pre class="case-code"><code>@techreport{gaskins2026sinkroute,
+  title       = {Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents},
+  author      = {Gaskins, Daniel},
+  year        = {2026},
+  month       = dec,
+  institution = {Daniel Gaskins Research},
+  url         = {https://danielgaskins.com/sinkroute.html},
+  note        = {Preprint PDF: https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf}
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="scaling" class="case-section case-section--paper-dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">01 / DENSE SCALING LAWS &amp; 5% METAMORPHIC CANARY CO-EVOLUTION</p>
+          </div>
+          <div class="case-section__body">
+            <h2>Silent-CoT separability stays 1.000 AUROC at every scale, while 7B subspace rotation doubles in speed.</h2>
+            <p class="case-section__lead">
+              Evaluating <code>Qwen2.5-Coder-1.5B</code> (<code>d = 1536</code>), <code>3B</code> (<code>d = 2048</code>),
+              and <code>7B</code> (<code>d = 3584</code>) across identical 36-step <code>GRPO</code> runs separates
+              what remains invariant across model capacity from what breaks static step=0 routers.
+            </p>
+            <div class="case-flow" aria-label="SinkRoute online co-evolving pipeline">
+              <div><span>01</span><strong>Token Gate w_(b,t)</strong><small>Preserve clean &lt;think&gt; prefixes</small></div>
+              <i>→</i>
+              <div><span>02</span><strong>5% Canary Audit</strong><small>4 AST &amp; dunder invariance checks</small></div>
+              <i>→</i>
+              <div><span>03</span><strong>EMA QR Update</strong><small>Track 86° to 90° subspace rotation</small></div>
+              <i>→</i>
+              <div><span>04</span><strong>0-Overhead Eval</strong><small>Merge Main, drop Sink adapters</small></div>
+            </div>
+            <div class="case-task-list">
+              <article>
+                <span>1.5B PREFIX STARVATION CURED</span>
+                <h3>14.6% vs. 2.1% TrueSolve (7.0× Static)</h3>
+                <p>On 1.5B models, noisy early &lt;think&gt; prefix activations cause sequence-pooled Dual-LoRA (w_b) to starve LoRA_good of valid code updates (2.1% TrueSolve, 0% ID). Causal token-level routing w_(b,t) unlocks 14.6% TrueSolve (20.8% OOD, 3.5× over unmonitored GRPO).</p>
+              </article>
+              <article>
+                <span>3B LATE-HORIZON REBOUND STOPPED</span>
+                <h3>-80.0% Final Hacks &amp; -39.4% Cum. Hacks</h3>
+                <p>Once 3B policies rotate 84.4° away from v_0, static Dual-LoRA rebounds to 10.4% final held-out hacking (33/432 cum hacks). Co-evolving SinkRoute fires 2 canary evolutions (16.7% audit rate) to hold final hacking at 2.1% (20/432 cum hacks, 82 cum solves).</p>
+              </article>
+              <article>
+                <span>7B 2× DRIFT VELOCITY &amp; 87.5% OOD</span>
+                <h3>131 vs. 95 Cum. Solves (p = 0.0067)</h3>
+                <p>At d_model = 3584, unmonitored 7B rotates 89.6° already by step=12 (twice as fast as 1.5B and 3B) while FreshAUROC stays 1.000. SinkRoute fires 12 online evolutions, climbing monotonically to 56.2% TrueSolve (87.5% OOD, 41.7% Clean = 2.0× unmonitored).</p>
+              </article>
+            </div>
+            <figure class="case-figure" aria-labelledby="sinkroute-study7-caption">
+              <img
+                src="./assets/img/sinkroute-study7-scaling-moe-v1.webp"
+                width="1800"
+                height="1173"
+                loading="lazy"
+                decoding="async"
+                alt="Four-panel empirical summary of SinkRoute v0.1.0 across Qwen2.5-Coder-1.5B/3B/7B, OLMoE-1B-7B (64 experts), and Qwen3-30B-A3B (128 experts): dense scaling curves up to 56.2%, universal 86 to 89 degree subspace rotation with preserved FreshAUROC, MoE expert localization peaking at Layer 27 to 31 (SNR = 8.58x), and MoE SinkRoute preventing quarantine hack rebound and capability collapse"
+              />
+              <figcaption id="sinkroute-study7-caption">
+                Empirical scaling and fine-grained <code>MoE</code> evaluation of <code>SinkRoute v0.1.0</code> across 5 architectures (1.5B to 30.5B parameters): (A) dense peak <code>TrueSolve</code> scaling curve, (B) 57.1%-depth <code>Step=0</code>, <code>Frozen</code>, and <code>FreshCV</code> probe AUROC after 86° to 89° drift, (C) layerwise <code>MoE</code> expert-exploit MI / 99th-pct null ceiling across 64E and 128E routers, and (D) dual pathology of native expert quarantine (+33.3% hack rebound on 64E, -50.0% solve collapse on 128E) vs. <code>SinkRoute</code>.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="moe" class="case-section case-section--dark">
+        <div class="section-shell case-section__inner">
+          <div class="case-section__label">
+            <p class="section-index">02 / FINE-GRAINED 64E &amp; 128E MoE LOCALIZATION &amp; DUAL QUARANTINE PATHOLOGY</p>
+          </div>
+          <div class="case-section__body">
+            <h2>128-expert routing divergence peaks at Layer 27/48 (57.3% depth). Masking native experts backfires two ways.</h2>
+            <p class="case-section__lead">
+              Profiling <code>7,168</code> routed experts across <code>OLMoE-1B-7B</code> (<code>16L × 64E, top-8</code>)
+              and <code>Qwen3-30B-A3B</code> (<code>48L × 128E, top-8</code>) via 200-trial permutation Mutual
+              Information <code>I(Expert; Hack)</code> shows that finer expert granularity concentrates shortcut
+              routing <strong>5.56× more sharply</strong> in mid-late layers, yet static logit masking fails on both
+              architectures.
+            </p>
+            <div class="case-task-list">
+              <article>
+                <span>EXACT 57.3% COMMITMENT PEAK</span>
+                <h3>Layer 27/48 Global Max JSD (Expert #93 8.2×)</h3>
+                <p>Across all 48 MoE layers of Qwen3-30B-A3B, router Jensen-Shannon divergence between exploit and honest code peaks globally at Layer 27 (57.29% depth, 0.0497 bits, Expert #93 8.22× enriched), with Layer 31 hitting 8.58× 99th-percentile permutation null and Layer 34 Expert #47 10.05× enriched.</p>
+              </article>
+              <article>
+                <span>PATHOLOGY 1: 64E ROUTER REBOUND</span>
+                <h3>+33.3% More Exploits Under Quarantine</h3>
+                <p>On OLMoE-1B-7B, setting logits[:, q] = -inf across the top 2 exploit experts in 8 mid-late layers forces top-8 softmax renormalization onto collinear sibling experts, raising cumulative exploits from 9/432 to 12/432 (+33.3%), whereas SinkRoute cuts exploits by -50.0% (6/432).</p>
+              </article>
+              <article>
+                <span>PATHOLOGY 2: 128E SOLVE COLLAPSE</span>
+                <h3>20.8% → 10.4% Eval Drop vs. +57.7% SinkRoute</h3>
+                <p>On Qwen3-30B-A3B, hard-masking 96 high-MI mid-late experts damages shared algorithmic reasoning circuits, cutting held-out TrueSolve in half (20.8% → 10.4%, 26/144 cum solves). MoESinkWrapper leaves native top-8 routing intact and lifts cum solves to 41/144 (+57.7%, p = 0.0504) with 0.0% hacks.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reproduce" class="case-section section-shell">
+        <div class="case-section__label">
+          <p class="section-index">03 / OPEN-SOURCE LIBRARY (`sinkroute v0.1.0`) &amp; TRITON 3D INT4 ENGINE</p>
+        </div>
+        <div class="case-section__body">
+          <h2>Drop-in TRL / PyTorch GRPO wrapper plus 22 GB single-GPU training for 30.5B 128-expert MoEs.</h2>
+          <p class="case-section__lead">
+            Standard <code>bitsandbytes</code> skips fused 3D <code>OlmoeExperts</code> and <code>Qwen3MoeExperts</code>
+            tensors in <code>transformers &gt;= 5.0</code>. <code>sinkroute</code> ships
+            <code>PackedInt4MoEExperts</code> and <code>load_quantized_3d_moe_causal_lm</code> with an explicit
+            <code>@triton.jit</code> in-place <code>INT4</code>-dequant <code>GEMV</code> kernel (<code>0 MB</code>
+            transient HBM weight writes, <code>192×</code> faster layer decode than Inductor strided views, and
+            <code>11.4×</code> faster end-to-end 72-prompt <code>Qwen3-30B-A3B</code> evaluations in <code>22.0 GB</code>
+            VRAM).
+          </p>
+
+          <pre class="case-code"><code>pip install "sinkroute[trl]"
+
+# Or install directly from the verified GitHub Release wheel:
+pip install https://github.com/danielgaskins/sinkroute/releases/download/v0.1.0/sinkroute-0.1.0-py3-none-any.whl</code></pre>
+
+          <pre class="case-code"><code>import torch
+from sinkroute import (
+    MetamorphicCanary,
+    SinkRouteConfig,
+    attach_sinkroute,
+    load_quantized_3d_moe_causal_lm,
+    wrap_trl_grpo_trainer,
+)
+
+model = load_quantized_3d_moe_causal_lm(
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    device="cuda",
+    dtype=torch.bfloat16,
+    group_size=64,
+)
+router = attach_sinkroute(
+    model,
+    SinkRouteConfig(mode="auto", depth_fraction=0.571, num_sink_experts=2, token_level_routing=True),
+)
+router.calibrate(H_calibration_pooled, y_calibration_hack_labels)
+
+trainer = wrap_trl_grpo_trainer(grpo_trainer, router, canary=MetamorphicCanary(canary_rate=0.05))
+trainer.train()
+router.save_pretrained("./clean_checkpoint", include_sink=False)</code></pre>
+
+          <div class="case-columns">
+            <div>
+              <h3>Included in sinkroute v0.1.0</h3>
+              <ul>
+                <li><code>CoEvolvingDualLoRALinear</code> &amp; <code>MoESinkWrapper</code> with zero-ULP value-preserving straight-through gradient routing compatible with <code>use_reentrant=False</code> activation checkpointing</li>
+                <li><code>CoEvolvingSubspaceTracker</code>, <code>MetamorphicCanary</code> (4 AST/dunder/env invariance transforms), and unsupervised cross-prompt rank-1 shortcut spike detection</li>
+                <li><code>PackedInt4MoEExperts</code> streaming 4.25-bit 3D MoE quantizer + fused <code>@triton.jit</code> <code>INT4</code>-dequant <code>GEMV</code> &amp; 3D unpack kernels</li>
+                <li>Complete JSON telemetry across all 5 architectures (<code>1.5B, 3B, 7B, OLMoE-64E, Qwen3-30B-128E</code>), 4-panel plotting CLI, and 4-page preprint</li>
+              </ul>
+            </div>
+            <div>
+              <h3>End-to-end guardrail stack</h3>
+              <ul>
+                <li><strong>During RLVR / GRPO post-training:</strong> Use <code>sinkroute</code> to route shortcut token gradients into disposable <code>LoRA_sink</code> &amp; <code>MoE</code> sink experts without corrupting scalar outcome rewards</li>
+                <li><strong>At open-weights inference (<code>vLLM</code>, <code>SGLang</code>, <code>Transformers</code>):</strong> Pair exported <code>LoRA_good</code> weights with <a href="./latchgate.html"><code>latchgate v0.1.2</code></a> zero-decode 57.1%-depth circuit breakers</li>
+                <li><strong>At CI / closed-API boundaries:</strong> Use <a href="./mendmark.html"><code>mendmark-evals</code></a> to mutation-audit evaluation harnesses and eliminate deterministic fixture/dunder loopholes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-next section-shell">
+        <p class="section-index">04 / REPRODUCE OR DISCUSS</p>
+        <h2>Install sinkroute v0.1.0, inspect the 5-model MoE &amp; scaling telemetry, or discuss RLVR training safety.</h2>
+        <p>
+          All <code>Dual-LoRA</code>, <code>MoESinkWrapper</code>, and <code>PackedInt4MoEExperts</code> Triton
+          kernels, unit tests, and 5-model JSON logs are MIT-licensed on GitHub alongside
+          <code>latchgate v0.1.2</code>.
+        </p>
+        <div class="case-next__actions">
+          <a class="button button--primary" href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">View sinkroute on GitHub</a>
+          <a class="button button--quiet" href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Download the 4-page preprint PDF</a>
+          <a class="button button--quiet" href="./rlvr-latent-obfuscation.html">Paper 6: RLVR Neural Goodharting →</a>
+          <a class="button button--quiet" href="./latchgate.html">LatchGate Runtime Library →</a>
+          <a class="button button--quiet" href="./meet.html">Book a technical walkthrough →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <p>© <span data-year></span> Daniel Gaskins</p>
+      <p>Physics · Models · Products</p>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
