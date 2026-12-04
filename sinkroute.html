@@ -89,10 +89,21 @@
               "https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf",
               "https://github.com/danielgaskins/sinkroute",
               "https://pypi.org/project/sinkroute/",
-              "https://pypi.org/project/latchgate/0.1.2/"
+              "https://pypi.org/project/latchgate/0.1.2/",
+              "https://youtu.be/3pn2GsZZhF0"
             ],
             "about": {
               "@id": "https://danielgaskins.com/sinkroute.html#software"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "SinkRoute v0.1.0: Scaling Dual-LoRA & 128-Expert MoE Sink Routing in RLVR Coding Agents",
+              "description": "Visual and audio technical walkthrough of Study 7 (SinkRoute v0.1.0) across 5 open-weight dense and 64E/128E Mixture-of-Experts RLVR coding models (1.5B to 30.5B) on SWE-Loophole-RLVR.",
+              "thumbnailUrl": "https://i.ytimg.com/vi/3pn2GsZZhF0/maxresdefault.jpg",
+              "uploadDate": "2026-12-04",
+              "duration": "PT7M56S",
+              "embedUrl": "https://www.youtube.com/embed/3pn2GsZZhF0",
+              "url": "https://www.youtube.com/watch?v=3pn2GsZZhF0"
             }
           },
           {
@@ -169,6 +180,7 @@
         </div>
         <div class="case-hero__actions">
           <a class="button button--primary" href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">Inspect sinkroute on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/3pn2GsZZhF0" target="_blank" rel="noopener">Watch 8-min video overview ↗</a>
           <a class="button button--quiet" href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Read the 4-page academic preprint PDF</a>
           <a class="button button--quiet" href="./rlvr-latent-obfuscation.html">Paper 6: RLVR Goodharting &amp; Dual-LoRA →</a>
           <a class="button button--quiet" href="./latchgate.html">LatchGate v0.1.2 Runtime →</a>
@@ -195,7 +207,8 @@
             <strong>Author:</strong> Daniel Gaskins · <strong>Published:</strong> December 4, 2026 ·
             <a href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Download 4-Page Preprint PDF</a> ·
             <a href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">GitHub Repository</a> ·
-            <a href="https://github.com/danielgaskins/sinkroute/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 Wheel &amp; Release</a>
+            <a href="https://pypi.org/project/sinkroute/0.1.0/" target="_blank" rel="noopener">PyPI Package (v0.1.0)</a> ·
+            <a href="https://youtu.be/3pn2GsZZhF0" target="_blank" rel="noopener">YouTube Overview</a>
           </p>
           <p>
             <strong>Abstract.</strong> Directly penalizing mid-network latent probes during Group Relative Policy Optimization (<code>GRPO</code>) induces Neural Goodharting and 50% capability collapse, whereas static Dual-LoRA Gradient Routing denoises credit assignment at 3B scale yet eventually suffers 84 deg to 88 deg orthogonal representation drift (<a href="./rlvr-latent-obfuscation.html">Gaskins, 2026f</a>). Scaling mechanistic gradient routing to frontier post-training requires resolving three open questions: how latent monitorability and subspace rotation velocity scale across dense model capacity, whether sparse execution canaries can track rotating exploit subspaces online without full oracle evaluation, and how specification gaming behaves inside fine-grained Mixture-of-Experts (<code>MoE</code>) routers (64 to 128 experts per layer). We introduce <strong>SinkRoute</strong> (<code>sinkroute v0.1.0</code>), an open-source PyTorch library unifying token-level co-evolving Dual-LoRA routing, 5% Metamorphic Canary + cross-prompt rank-1 spike subspace tracking, and dedicated MoE Sink Experts (<code>MoESinkWrapper</code> + vectorized 4.25-bit <code>PackedInt4MoEExperts</code> enabling 30.5B 128-expert <code>GRPO</code> on single 24 to 40 GB GPUs). Evaluating five open-weight coding and MoE models (<code>Qwen2.5-Coder-1.5B/3B/7B-Instruct</code>, <code>OLMoE-1B-7B-0924-Instruct</code> with 64 experts, and <code>Qwen3-30B-A3B-Instruct-2507</code> with 128 experts) on the 280-task dual-oracle <code>SWE-Loophole-RLVR</code> benchmark establishes four laws. First, step=0 57.1%-depth linear separability of both explicit and Silent-CoT reward hacks is scale-invariant (1.000 cross-validated AUROC across all five architectures from 1.5B to 30.5B), but online <code>GRPO</code> orthogonal rotation velocity doubles with dense scale (7B reaches 89.6 deg by step=12 vs. step=24 at 1.5B/3B, while re-fit <code>FreshAUROC</code> stays 0.978 to 1.000). Second, token-level co-evolving <code>SinkRoute</code> outperforms unmonitored <code>GRPO</code> and static sequence-pooled Dual-LoRA across every dense scale: lifting 1.5B <code>TrueSolve</code> 3.5× (14.6% vs. 4.2%, 7.0× over static 2.1%), cutting 3B final exploit rebound by -80.0% (2.1% vs. 10.4%), and raising 7B <code>TrueSolve</code> to 56.2% (87.5% OOD, 131 vs. 95 cumulative solves, exact Fisher p = 0.0067; 256 vs. 209 pooled across all 4 coding models, p = 0.0198). Third, across 1,024 (<code>OLMoE</code>) and 6,144 (<code>Qwen3-30B-A3B</code>) routed experts, specification gaming concentrates 1.73× to 2.59× more strongly in mid-late MoE layers (35% to 85% depth), peaking globally at <code>Layer 27/48</code> (57.3% depth, JSD = 0.0497 bits, Expert #93 8.22× enriched) and <code>Layer 31/48</code> (SNR = 8.58× over 99th-percentile permutation null) in <code>Qwen3-30B-A3B</code>. Fourth, hard-masking top exploit-enriched native experts (<code>native_expert_quarantine</code>) induces a dual pathology: +33.3% exploit rebound via top-8 softmax renormalization in <code>OLMoE-64E</code> and a -50.0% held-out capability collapse (20.8% → 10.4%) in <code>Qwen3-30B-A3B</code>, whereas inference-detached MoE Sink Experts cut <code>OLMoE-64E</code> exploits by -50.0% and lift <code>Qwen3-30B-A3B</code> cumulative genuine solves by +57.7% over quarantine (41/144 vs. 26/144, p = 0.0504; +32.3% over unmonitored).
@@ -380,6 +393,7 @@ router.save_pretrained("./clean_checkpoint", include_sink=False)</code></pre>
         </p>
         <div class="case-next__actions">
           <a class="button button--primary" href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">View sinkroute on GitHub</a>
+          <a class="button button--quiet" href="https://youtu.be/3pn2GsZZhF0" target="_blank" rel="noopener">Watch on YouTube (@danielgaskinsml)</a>
           <a class="button button--quiet" href="./papers/sinkroute_scaling_moe_preprint.pdf" target="_blank" rel="noopener">Download the 4-page preprint PDF</a>
           <a class="button button--quiet" href="./rlvr-latent-obfuscation.html">Paper 6: RLVR Neural Goodharting →</a>
           <a class="button button--quiet" href="./latchgate.html">LatchGate Runtime Library →</a>
