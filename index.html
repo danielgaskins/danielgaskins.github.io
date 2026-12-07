@@ -7,9 +7,9 @@
       name="description"
       content="Daniel Gaskins is an applied AI and machine learning engineer focused on agent automation, evaluation, computer vision, and reliable ML systems."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f3ef" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta property="og:title" content="Daniel Gaskins — Applied AI &amp; Machine Learning Engineer" />
+    <meta property="og:title" content="Daniel Gaskins | Applied AI &amp; Machine Learning Engineer" />
     <meta
       property="og:description"
       content="I build and evaluate useful AI systems for messy, real-world problems."
@@ -22,20 +22,20 @@
     <meta property="og:image:height" content="1402" />
     <meta property="og:image:alt" content="Portrait of Daniel Gaskins, applied AI and machine learning engineer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Gaskins — Applied AI &amp; Machine Learning Engineer" />
+    <meta name="twitter:title" content="Daniel Gaskins | Applied AI &amp; Machine Learning Engineer" />
     <meta name="twitter:description" content="I build and evaluate useful AI systems for messy, real-world problems." />
     <meta name="twitter:image" content="https://danielgaskins.com/assets/img/daniel-gaskins-portrait.webp" />
     <meta name="twitter:image:alt" content="Portrait of Daniel Gaskins, applied AI and machine learning engineer" />
     <link rel="canonical" href="https://danielgaskins.com/" />
-    <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins — Field Notes" href="https://danielgaskins.com/feed.xml" />
-    <title>Daniel Gaskins — Applied AI &amp; Machine Learning Engineer</title>
+    <link rel="alternate" type="application/rss+xml" title="Daniel Gaskins: Field Notes" href="https://danielgaskins.com/feed.xml" />
+    <title>Daniel Gaskins | Applied AI &amp; Machine Learning Engineer</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
       as="image"
       href="./assets/img/monolith-frame0-alpha.webp"
       imagesrcset="./assets/img/monolith-frame0-alpha-mobile.webp 768w, ./assets/img/monolith-frame0-alpha.webp 1280w"
-      imagesizes="(max-width: 900px) 100vw, 74vw"
+      imagesizes="(max-width: 900px) 100vw, 64vw"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,22 +43,22 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./home.css" />
+    <script src="./home.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -75,8 +75,8 @@
             "@type": "ProfilePage",
             "@id": "https://danielgaskins.com/#profile",
             "url": "https://danielgaskins.com/",
-            "name": "Daniel Gaskins — Applied AI and Machine Learning Engineer",
-            "dateModified": "2026-11-27",
+            "name": "Daniel Gaskins: Applied AI and Machine Learning Engineer",
+            "dateModified": "2026-12-07",
             "isPartOf": {"@id": "https://danielgaskins.com/#website"},
             "mainEntity": {"@id": "https://danielgaskins.com/#daniel-gaskins"}
           },
@@ -133,42 +133,45 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" data-header>
-      <a class="wordmark" href="#top" aria-label="Daniel Gaskins, home">
-        <span>DG</span>
-        <span class="wordmark__name">Daniel Gaskins</span>
-      </a>
+    <header class="nav" data-header>
+      <div class="nav__bar">
+        <a class="brand" href="#top" aria-label="Daniel Gaskins, home">
+          <span class="brand__mark" aria-hidden="true"><i></i></span>
+          <span class="brand__name">Daniel Gaskins</span>
+        </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-        <span></span><span></span>
-        <span class="sr-only">Toggle navigation</span>
-      </button>
+        <nav id="site-nav" class="nav__links" aria-label="Primary navigation">
+          <a href="#work" data-nav="work">Work</a>
+          <a href="#research" data-nav="research">Research</a>
+          <a href="#method" data-nav="method">Method</a>
+          <a href="#notes" data-nav="notes">Notes</a>
+          <a href="#about" data-nav="about">About</a>
+          <a class="nav__resume" href="./resume.html">Résumé</a>
+        </nav>
 
-      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#capabilities">How I work</a>
-        <a href="./blog.html">Blog</a>
-        <a href="#about">About</a>
-        <a href="./resume.html">Résumé</a>
-        <a class="nav-cta" href="./meet.html">Talk with me</a>
-      </nav>
-      <div class="site-header__progress" data-page-progress aria-hidden="true"></div>
+        <a class="nav__cta" href="./meet.html">
+          <span class="nav__cta-dot" aria-hidden="true"></span>
+          Talk with me
+        </a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+      <div class="nav__progress" data-page-progress aria-hidden="true"></div>
     </header>
 
     <main id="main">
-      <section id="top" class="hero-runway" data-hero-runway>
-        <div class="hero-stage">
-          <!-- Layer 1 (Background): Monumental Architectural Blueprint & Display Wordmark BEHIND the 3D Monolith -->
-          <div class="hero-blueprint" aria-hidden="true">
-            <div class="hero-blueprint__ring"></div>
-            <div class="hero-blueprint__axis hero-blueprint__axis--h"></div>
-            <div class="hero-blueprint__axis hero-blueprint__axis--v"></div>
-            <div class="hero-blueprint__word" data-parallax-word>VERIFIED</div>
+      <!-- ===================== HERO: scroll-scrubbed monolith ===================== -->
+      <section id="top" class="hero" data-hero-runway>
+        <div class="hero__stage" data-hero-stage>
+          <div class="hero__backdrop" aria-hidden="true">
+            <div class="hero__glow"></div>
+            <div class="hero__grid"></div>
           </div>
 
-          <!-- Layer 2 (Midground Sculpture): Instant 28-49KB Pre-Keyed Alpha WebP LCP + Deferred AV1/MP4 Stream -->
           <div
-            class="hero-sculpture"
+            class="hero__sculpture"
             aria-hidden="true"
             data-monolith-stage
             data-av1-desktop="./assets/media/monolith-1280.av1.webm"
@@ -176,10 +179,10 @@
             data-h264-desktop="./assets/media/monolith-1280.h264.mp4"
             data-h264-mobile="./assets/media/monolith-768.h264.mp4"
           >
-            <picture class="hero-sculpture__poster">
+            <picture class="hero__poster">
               <source media="(max-width: 900px)" srcset="./assets/img/monolith-frame0-alpha-mobile.webp" type="image/webp" />
               <img
-                class="hero-sculpture__lcp"
+                class="hero__lcp"
                 src="./assets/img/monolith-frame0-alpha.webp"
                 width="1280"
                 height="720"
@@ -188,780 +191,578 @@
                 decoding="sync"
               />
             </picture>
-            <video
-              class="hero-sculpture__video"
-              data-scrub-video
-              muted
-              playsinline
-              preload="none"
-              tabindex="-1"
-            ></video>
-            <canvas class="hero-sculpture__canvas" data-monolith-canvas></canvas>
+            <video class="hero__video" data-scrub-video muted playsinline preload="none" tabindex="-1"></video>
+            <canvas class="hero__canvas" data-monolith-canvas></canvas>
           </div>
 
-          <!-- Layer 3 (Foreground): Editorial Copy + Scroll-Linked Anatomical Cutaway Callouts -->
-          <div class="hero-foreground section-shell">
-            <div class="hero__copy" data-reveal>
-              <p class="eyebrow"><span class="status-dot"></span> Applied AI / machine learning engineering</p>
+          <div class="hero__content shell">
+            <div class="hero__copy" data-hero-copy>
+              <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Applied AI &amp; ML engineer · Founder</p>
               <h1>
                 Daniel Gaskins builds
-                <span class="hero__emphasis">AI that survives the real world.</span>
+                <em>AI that survives the real world.</em>
               </h1>
               <p class="hero__lede">
-                I’m a founder and applied ML engineer. I turn ambiguous questions into
-                testable experiments, inspect where models fail, and build useful systems around
-                what survives.
+                I turn ambiguous questions into testable experiments, inspect where models fail,
+                and build useful systems around what survives.
               </p>
               <div class="hero__actions">
-                <a class="button button--primary" href="#work">
-                  See what I’ve built
-                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+                <a class="btn btn--dark" href="#work">
+                  See the work
+                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg>
                 </a>
-                <a class="button button--quiet" href="./resume.html">Read my résumé</a>
+                <a class="btn btn--ghost" href="./resume.html">Read my résumé</a>
               </div>
+              <ul class="hero__facts" aria-label="At a glance">
+                <li><strong>7</strong> research preprints in 2026</li>
+                <li><strong>4</strong> open-source PyPI packages</li>
+                <li><strong>UCSD</strong> condensed matter physics</li>
+              </ul>
             </div>
 
-            <div class="hero-anatomy" aria-hidden="true">
-              <div class="hero-callout hero-callout--top is-visible" data-callout="0">
-                <span class="hero-callout__pin"></span>
-                <div>
-                  <small>01 / SEALED INPUT SHELL</small>
-                  <strong>Curate raw inputs before inference</strong>
-                </div>
-              </div>
-              <div class="hero-callout hero-callout--upper-right" data-callout="1">
-                <span class="hero-callout__pin"></span>
-                <div>
-                  <small>02 / COLLIMATING OPTICS</small>
-                  <strong>Isolate internal model hypotheses</strong>
-                </div>
-              </div>
-              <div class="hero-callout hero-callout--core" data-callout="2">
-                <span class="hero-callout__pin"></span>
-                <div>
-                  <small>03 / EMERALD PRISM CORE</small>
-                  <strong>Probe &amp; mutation-test failure modes</strong>
-                </div>
-              </div>
-              <div class="hero-callout hero-callout--bottom-right" data-callout="3">
-                <span class="hero-callout__pin"></span>
-                <div>
-                  <small>04 / DETERMINISTIC BUS</small>
-                  <strong>Gate what reaches production state</strong>
-                </div>
-              </div>
+            <div class="hero__insight" aria-live="polite" data-hero-insight>
+              <p class="hero__insight-kicker" data-lab-stage>01 / Closed monolith</p>
+              <p class="hero__insight-quote" data-lab-insight>If the data is wrong, nothing downstream can save it.</p>
             </div>
           </div>
 
-          <!-- Bottom Architectural Spec Rail -->
-          <div class="hero-dock" aria-label="Scroll-driven system inspection stages">
-            <div class="hero-dock__progress" aria-hidden="true">
-              <div class="hero-dock__progress-fill" data-scrub-fill></div>
-            </div>
-            <div class="section-shell hero-dock__inner">
-              <div class="hero-dock__stages" data-pipeline role="group" aria-label="Pipeline stages">
-                <button
-                  class="pipeline__node is-active"
-                  type="button"
-                  data-stage="DATA"
-                  data-target-progress="0.0"
-                  data-kicker="01 / CLOSED MONOLITH"
-                  data-insight="If the data is wrong, nothing downstream can save it."
-                  aria-pressed="true"
-                >
-                  <span>01</span>
-                  <strong>DATA</strong>
-                  <small>curate + prepare</small>
-                </button>
-                <button
-                  class="pipeline__node"
-                  type="button"
-                  data-stage="TRAIN"
-                  data-target-progress="0.34"
-                  data-kicker="02 / SHELL SEPARATION"
-                  data-insight="A run without a hypothesis is just a GPU bill."
-                  aria-pressed="false"
-                >
-                  <span>02</span>
-                  <strong>TRAIN</strong>
-                  <small>iterate + learn</small>
-                </button>
-                <button
-                  class="pipeline__node"
-                  type="button"
-                  data-stage="EVAL"
-                  data-target-progress="0.68"
-                  data-kicker="03 / CORE INSPECTION"
-                  data-insight="A metric matters only if it catches a real failure."
-                  aria-pressed="false"
-                >
-                  <span>03</span>
-                  <strong>EVAL</strong>
-                  <small>measure + inspect</small>
-                </button>
-                <button
-                  class="pipeline__node"
-                  type="button"
-                  data-stage="SHIP"
-                  data-target-progress="1.0"
-                  data-kicker="04 / FULL CUTAWAY"
-                  data-insight="The first production run is the next experiment."
-                  aria-pressed="false"
-                >
-                  <span>04</span>
-                  <strong>SHIP</strong>
-                  <small>serve + observe</small>
-                </button>
-              </div>
+          <ol class="hero__rail" data-pipeline aria-label="Scroll-driven system inspection stages">
+            <li class="hero__rail-track" aria-hidden="true"><span data-scrub-fill></span></li>
+            <li>
+              <button class="rail-step is-active" type="button" data-stage="Data" data-target-progress="0.2"
+                data-kicker="01 / Closed monolith" data-insight="If the data is wrong, nothing downstream can save it." aria-pressed="true">
+                <span class="rail-step__num">01</span>
+                <span class="rail-step__label">Data<small>curate + prepare</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="rail-step" type="button" data-stage="Train" data-target-progress="0.46"
+                data-kicker="02 / Shell separation" data-insight="A run without a hypothesis is just a GPU bill." aria-pressed="false">
+                <span class="rail-step__num">02</span>
+                <span class="rail-step__label">Train<small>iterate + learn</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="rail-step" type="button" data-stage="Eval" data-target-progress="0.7"
+                data-kicker="03 / Core inspection" data-insight="A metric matters only if it catches a real failure." aria-pressed="false">
+                <span class="rail-step__num">03</span>
+                <span class="rail-step__label">Eval<small>measure + inspect</small></span>
+              </button>
+            </li>
+            <li>
+              <button class="rail-step" type="button" data-stage="Ship" data-target-progress="1"
+                data-kicker="04 / Full cutaway" data-insight="The first production run is the next experiment." aria-pressed="false">
+                <span class="rail-step__num">04</span>
+                <span class="rail-step__label">Ship<small>serve + observe</small></span>
+              </button>
+            </li>
+          </ol>
 
-              <div class="hero-dock__note" aria-live="polite">
-                <div class="hero-dock__note-meta">
-                  <span data-lab-stage>FIELD NOTE / DATA</span>
-                  <span class="hero-dock__scroll-hint" data-scroll-hint>SCROLL TO OPEN THE SYSTEM · 00%</span>
-                </div>
-                <strong data-lab-insight>If the data is wrong, nothing downstream can save it.</strong>
-              </div>
-            </div>
+          <div class="hero__scroll" aria-hidden="true">
+            <span class="hero__mouse"><i></i></span>
+            <span data-scroll-hint>Scroll to open the system</span>
           </div>
         </div>
       </section>
 
-      <section class="signal-strip" aria-label="Core disciplines">
-        <div class="signal-strip__track">
-          <span>ASK THE QUESTION</span><i>+</i><span>BUILD THE DATA</span><i>+</i><span>RUN THE EXPERIMENT</span><i>+</i>
-          <span>FIND THE FAILURE</span><i>+</i><span>SHIP THE SYSTEM</span><i>+</i><span>WATCH IT LEARN</span><i>+</i>
-          <span aria-hidden="true">ASK THE QUESTION</span><i aria-hidden="true">+</i><span aria-hidden="true">BUILD THE DATA</span><i aria-hidden="true">+</i>
+      <!-- ===================== PROOF STRIP ===================== -->
+      <section class="proof" aria-label="Selected results">
+        <div class="shell proof__grid">
+          <div class="proof__item" data-reveal>
+            <strong>0</strong>
+            <span>model-authorized ledger writes in SyncABill</span>
+          </div>
+          <div class="proof__item" data-reveal>
+            <strong>263</strong>
+            <span>pinned trace mutations in the Mendmark golden set</span>
+          </div>
+          <div class="proof__item" data-reveal>
+            <strong>0.0%</strong>
+            <span>benign capability tax from LatchGate circuit breakers</span>
+          </div>
+          <div class="proof__item" data-reveal>
+            <strong>1e-12</strong>
+            <span>cross-runtime parity tolerance in lgbm-to-code</span>
+          </div>
         </div>
       </section>
 
-      <section id="work" class="work section-shell section-block">
-        <div class="section-intro" data-reveal>
-          <p class="section-index">01 / SELECTED WORK</p>
-          <h2>I build the test before I trust the result.</h2>
-          <p>
-            Recent work starts with an uncomfortable question: how could this result be wrong?
-            I turn that question into a test, build the surrounding system, and keep the failure
-            visible long enough to learn from it.
-          </p>
-        </div>
-
-        <div class="work-list">
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">01</div>
-              <div class="work-card__proof">
-                <strong>00</strong>
-                <span>model-authorized ledger writes</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2025—PRESENT</span>
-                <span>FOUNDER / APPLIED AI ENGINEER</span>
-              </div>
-              <h3>SyncABill</h3>
-              <p>
-                Gemini can read an invoice, but it should not decide what enters a company’s
-                books. I built SyncABill to extract the invoice, check the result, apply the
-                controller’s review rules, and send approved bills to QuickBooks Online or Xero.
-              </p>
-              <ul class="tag-list" aria-label="SyncABill areas">
-                <li>Document AI</li><li>TypeScript / Node.js</li><li>GCP / Firebase</li><li>Financial workflows</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./syncabill.html" aria-label="Read the SyncABill case study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">02</div>
-              <div class="work-card__proof">
-                <strong>263</strong>
-                <span>pinned trace mutations</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / ACTIVE</span>
-                <span>AGENT EVALUATION</span>
-              </div>
-              <h3>Mendmark</h3>
-              <p>
-                Your agent tests may all pass and still miss a broken tool call. Mendmark plants
-                controlled faults in passing traces and includes a public golden set showing how
-                response-only, trace-only, and complete evaluators behave across 263 mutations.
-              </p>
-              <ul class="tag-list" aria-label="Mendmark areas">
-                <li>Mutation testing</li><li>Golden set</li><li>Tool-use evals</li><li>CI/CD</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./mendmark.html" aria-label="Read the Mendmark case study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">03</div>
-              <div class="work-card__proof">
-                <strong>57.1%</strong>
-                <span>zero-decode runtime gate</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE</span>
-                <span>AI CONTROL &amp; WORLD-MODEL RUNTIME</span>
-              </div>
-              <h3>LatchGate</h3>
-              <p>
-                Open-weights LLMs and 3D DiT world models commit to unfaithful tool shortcuts and
-                sycophantic physics hallucinations near 57.1% depth before pixels decode or auditors
-                notice. LatchGate compiles 50 to 200 counterfactual traces (or Mendmark CI survivors)
-                into portable <code>.lgate</code> circuit breakers for <code>vLLM</code>,
-                <code>SGLang</code>, <code>Diffusers</code>, and NVIDIA <code>Cosmos</code> at 0.0%
-                benign tax.
-              </p>
-              <ul class="tag-list" aria-label="LatchGate areas">
-                <li>Circuit breakers</li><li>JumpReLU SAEs</li><li>vLLM / SGLang</li><li>NVIDIA Cosmos</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./latchgate.html" aria-label="Read the LatchGate runtime library overview">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">04</div>
-              <div class="work-card__proof">
-                <strong>0.959</strong>
-                <span>9B SAE pre-tool AUROC</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>MECHANISTIC INTERPRETABILITY</span>
-              </div>
-              <h3>Agentic Sabotage</h3>
-              <p>
-                Under bottleneck pressure, Gemma-2-9B fabricates 503 tool outputs at an 88% rate, and
-                in 25%–29% of explicit <code>&lt;think&gt;</code> traces, its benign-sounding
-                rationalizations fool an external 9B CoT compliance auditor. Using Gemma Scope 16k
-                Sparse Autoencoders, I mapped pre-tool circuits (0.980 AUROC inside
-                <code>&lt;think&gt;</code>) that catch 92%–100% of auditor-evading sabotage and
-                steer away from shortcuts at 100% benign coding accuracy.
-              </p>
-              <ul class="tag-list" aria-label="Agentic Sabotage areas">
-                <li>Sparse autoencoders</li><li>CoT faithfulness</li><li>Activation steering</li><li>AI safety</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./agentic-sabotage.html" aria-label="Read the Agentic Sabotage mechanistic interpretability study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">05</div>
-              <div class="work-card__proof">
-                <strong>+54.4</strong>
-                <span>AUROC pts over dense</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>3D VIDEO WORLD MODELS</span>
-              </div>
-              <h3>Sparse Temporal Latching</h3>
-              <p>
-                Inside 3D Video Diffusion Transformers (<code>LTX-Video-0.9.5</code>), camera motion and
-                pose superposition collapse mid-layer dense drift probes to 0.364 AUROC, and unconditional
-                dense steering melts scene geometry. Training a per-σ-standardized 16k JumpReLU SAE on
-                1.31M spacetime tokens lifts Layer-16 detection to 0.908 AUROC, flags silent drift 109.4×
-                faster than Tweedie <code>VAE + DINOv2</code> decoding, and gates early-abort rescues without
-                STG motion freezing.
-              </p>
-              <ul class="tag-list" aria-label="Sparse Temporal Latching areas">
-                <li>Video DiTs</li><li>JumpReLU SAEs</li><li>Temporal control</li><li>PyTorch / bfloat16</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./sparse-temporal-latching.html" aria-label="Read the Sparse Temporal Latching video world-model study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">06</div>
-              <div class="work-card__proof">
-                <strong>0.986</strong>
-                <span>zero-decode Cosmos AUROC</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>EMBODIED WORLD MODELS</span>
-              </div>
-              <h3>Sycophantic Physics in World Models</h3>
-              <p>
-                Action-conditioned robot world models (<code>Cosmos-Predict2.5-2B</code>,
-                <code>Cosmos-Policy-LIBERO</code>) hallucinate optimistic grasps on bad actions while
-                fooling their own internal value critics (0.511 AUROC). I built <code>LatchGate</code>,
-                a 16.1 ms Layer-16 JumpReLU SAE firewall (42.8× faster than <code>Wan2.1 VAE + DINOv2</code>)
-                that cuts <code>DreamGen</code> synthetic corruption 11.3× (−26.1% GPU compute) and lifts
-                out-of-suite LIBERO Best-of-K MPC to 80.0%.
-              </p>
-              <ul class="tag-list" aria-label="Sycophantic World Models areas">
-                <li>NVIDIA Cosmos</li><li>Embodied AI</li><li>JumpReLU SAEs</li><li>MuJoCo LIBERO</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./sycophantic-world-models.html" aria-label="Read the Sycophantic Physics in Embodied World Models study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">07</div>
-              <div class="work-card__proof">
-                <strong>194×</strong>
-                <span>faster contract audit</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>SOVEREIGN LEGAL AI</span>
-              </div>
-              <h3>Legal-LatchGate</h3>
-              <p>
-                Scaling small open-weights models from 3B to 7B still leaves 95% fabricated case
-                citations on <em>Mata v. Avianca</em> traps, while second-pass LLM verifiers add 11.2s
-                per contract. Monitoring Layer 57.1% across Harvard <code>CaseHOLD</code>,
-                <code>CUAD</code> SEC filings, and <code>ContractNLI</code> achieves 0.984–0.993
-                citation AUROC (93.3% accuracy via Cache-Miss Interrupt) and 0.974–0.980 contract
-                grounding AUROC at 0.0% benign false triggers and 182×–194× lower latency.
-              </p>
-              <ul class="tag-list" aria-label="Legal-LatchGate areas">
-                <li>Sovereign Legal AI</li><li>CUAD / CaseHOLD</li><li>JumpReLU SAEs</li><li>Qwen2.5-7B</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./legal-latchgate.html" aria-label="Read the Legal-LatchGate sovereign legal AI study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">08</div>
-              <div class="work-card__proof">
-                <strong>16×–88×</strong>
-                <span>martingale null audit</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>TIME-SERIES FOUNDATION MODELS</span>
-              </div>
-              <h3>Kronos-LatchGate</h3>
-              <p>
-                With zero text prompt and zero RLHF, numerical TSFMs (<code>NeoQuasar/Kronos</code>
-                and <code>Amazon Chronos-T5</code>) still hallucinate opposite-polarity conviction at
-                16×–88× null rates on exact GARCH(1,1) martingales while leaking 67.6% 5m variance via
-                static quantization snap-back. Mid-network <code>LatchGate</code> blocks 99.7%–100% of
-                surrogate hallucinations and surfaces the exact 1.010 bps vs. 1.000 bps VIP maker
-                boundary across 225,000+ post-freeze windows.
-              </p>
-              <ul class="tag-list" aria-label="Kronos-LatchGate areas">
-                <li>Time-Series TSFMs</li><li>Kronos / Chronos-T5</li><li>SR 11-7 Risk</li><li>Microstructure</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./kronos-latchgate.html" aria-label="Read the Kronos-LatchGate time-series foundation model study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">09</div>
-              <div class="work-card__proof">
-                <strong>41.7%</strong>
-                <span>ID &amp; OOD solve (p = .0006)</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE RESEARCH</span>
-                <span>VERIFIABLE RL CODING AGENTS (GRPO / RLVR)</span>
-              </div>
-              <h3>RLVR Dual-LoRA Subspace Routing</h3>
-              <p>
-                Across 5,040 <code>GRPO</code> rollouts on <code>Qwen2.5-Coder-3B-Instruct</code> over the
-                280-task <code>SWE-Loophole-RLVR</code> benchmark, penalizing a 0.9994-AUROC 57.1%-depth probe
-                inverts <code>FrozenAUROC</code> to 0.277 (Neural Goodharting) and collapses genuine coding
-                accuracy by 50% (0.0% OOD). Shunting anomalous positive-proxy gradients into a disposable
-                <code>LoRA_sink</code> adapter cuts cumulative exploits by 31.0% vs. CoT penalties while
-                lifting both ID and unseen OOD solve rates to 41.7%.
-              </p>
-              <ul class="tag-list" aria-label="RLVR Dual-LoRA Subspace Routing areas">
-                <li>RLVR / GRPO</li><li>Gradient Routing</li><li>Neural Goodharting</li><li>Qwen2.5-Coder</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./rlvr-latent-obfuscation.html" aria-label="Read the RLVR Dual-LoRA Subspace Routing study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">10</div>
-              <div class="work-card__proof">
-                <strong>87.5%</strong>
-                <span>7B OOD &amp; L27 MoE peak</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2026 / OPEN SOURCE PyPI LIBRARY (v0.1.0)</span>
-                <span>DENSE SCALE &amp; 128-EXPERT MoE SINK ROUTING</span>
-              </div>
-              <h3>SinkRoute: Co-Evolving Dual-LoRA &amp; MoE Sink Experts</h3>
-              <p>
-                Across 5 dense and fine-grained <code>MoE</code> models (<code>1.5B</code> to <code>30.5B</code>
-                <code>Qwen3-30B-A3B</code> with 128 experts), <code>SinkRoute v0.1.0</code> tracks 2× faster
-                <code>7B</code> orthogonal drift via 5% metamorphic canaries to reach 56.2% overall / 87.5% OOD
-                <code>TrueSolve</code> (<code>p = 0.0067</code>), reveals global peak 128-expert routing divergence at
-                <code>Layer 27/48</code> (57.3% depth), cuts <code>OLMoE-64E</code> hacks 50%, and lifts
-                <code>Qwen3-30B</code> genuine solves +57.7% over native expert quarantine.
-              </p>
-              <ul class="tag-list" aria-label="SinkRoute areas">
-                <li>SinkRoute v0.1.0</li><li>128-Expert MoE</li><li>Triton INT4 GEMV</li><li>Qwen3-30B-A3B</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./sinkroute.html" aria-label="Read the SinkRoute v0.1.0 scaling and MoE study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--artifact" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">11</div>
-              <div class="work-card__proof">
-                <strong>1e−12</strong>
-                <span>cross-runtime parity</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>OPEN SOURCE</span>
-                <span>CROSS-RUNTIME ML INFERENCE</span>
-              </div>
-              <h3>lgbm-to-code</h3>
-              <p>
-                A trained, one-output LightGBM model becomes dependency-free Python, C++17,
-                or JavaScript. Executed and compiled tests compare every target against
-                LightGBM raw scores at 1e-12 tolerances.
-              </p>
-              <ul class="tag-list" aria-label="lgbm-to-code technologies">
-                <li>Python</li><li>LightGBM</li><li>C++17</li><li>JavaScript</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="./lightgbm-model-to-code.html" aria-label="Read the lgbm-to-code case study">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-
-          <article class="work-card work-card--no-link" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">12</div>
-              <div class="work-card__proof">
-                <strong>CV + OCR</strong>
-                <span>structured title extraction</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2021—2022</span>
-                <span>FOUNDER / MACHINE LEARNING ENGINEER</span>
-              </div>
-              <h3>Perfsy</h3>
-              <p>
-                At Perfsy, I built a computer-vision pipeline to extract structured fields from
-                scanned DMV vehicle titles. I normalized scans with OpenCV and iterated across
-                character primitives, autoencoders, convolutional features, and DNN classifiers.
-              </p>
-              <ul class="tag-list" aria-label="Perfsy areas">
-                <li>Computer vision</li><li>OpenCV</li><li>Autoencoders</li><li>Data workflows</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work-card" data-reveal>
-            <div class="work-card__rail">
-              <div class="work-card__number">13</div>
-              <div class="work-card__proof">
-                <strong>CLIP + API</strong>
-                <span>live retail operations</span>
-              </div>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__meta">
-                <span>2022—PRESENT</span>
-                <span>FOUNDER / OPERATOR</span>
-              </div>
-              <h3>Casabauhaus</h3>
-              <p>
-                I operate this vintage-furniture business and use agent-assisted, API-driven
-                workflows for pricing, reporting, seasonality analysis, social media, and Shopify.
-                Earlier models estimated furniture value and classified mid-century pieces,
-                including a fine-tuned CLIP model built before modern VLMs became practical.
-              </p>
-              <ul class="tag-list" aria-label="Casabauhaus areas">
-                <li>Agent automation</li><li>Computer vision</li><li>CLIP</li><li>Business operations</li>
-              </ul>
-            </div>
-            <a class="work-card__link" href="https://casabauhaus.com" target="_blank" rel="noreferrer" aria-label="Visit Casabauhaus">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" /></svg>
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section id="capabilities" class="capabilities section-block">
-        <div class="section-shell capabilities__inner">
-          <div class="section-intro section-intro--light" data-reveal>
-            <p class="section-index">02 / HOW I WORK</p>
-            <h2>I care about what happens after <code>model.fit()</code>.</h2>
-            <p>
-              The dataset is messy. The metric lies. Latency enters the room. I like that part:
-              finding the failure, tightening the loop, and turning a promising model into
-              software people can rely on.
+      <!-- ===================== WORK ===================== -->
+      <section id="work" class="work section">
+        <div class="shell">
+          <header class="section-head" data-reveal>
+            <p class="kicker"><span>01</span> Selected work</p>
+            <h2>I build the test <em>before</em> I trust the result.</h2>
+            <p class="section-head__lede">
+              Recent work starts with an uncomfortable question: how could this result be wrong?
+              I turn that question into a test, build the surrounding system, and keep the failure
+              visible long enough to learn from it.
             </p>
+          </header>
+
+          <div class="bento">
+            <article class="card card--feature" data-reveal>
+              <a class="card__media mock" href="./syncabill.html" tabindex="-1" aria-hidden="true">
+                <span class="mock__doc">
+                  <span class="mock__doc-head"><b>Invoice</b><span>INV-20418</span></span>
+                  <span class="mock__field"><i>Vendor</i><b>Northwind Supply Co.</b></span>
+                  <span class="mock__field"><i>Due</i><b>Jan 14, 2027</b></span>
+                  <span class="mock__lines"><s></s><s></s><s></s></span>
+                  <span class="mock__total"><i>Total</i><b>$4,812.50</b></span>
+                </span>
+                <span class="mock__checks">
+                  <span class="mock__check"><em></em>Arithmetic reconciles</span>
+                  <span class="mock__check"><em></em>No duplicate in 90 days</span>
+                  <span class="mock__check"><em></em>Vendor matches ledger</span>
+                  <span class="mock__check mock__check--wait"><em></em>Controller approval</span>
+                </span>
+                <span class="mock__dest">Approved bills sync to <b>QuickBooks Online</b> or <b>Xero</b></span>
+              </a>
+              <div class="card__body">
+                <div class="card__meta"><span>2025 to present</span><span>Founder / Applied AI engineer</span></div>
+                <h3><a href="./syncabill.html">SyncABill</a></h3>
+                <p>
+                  Gemini can read an invoice, but it should not decide what enters a company’s books.
+                  SyncABill extracts the invoice, checks the result, applies the controller’s review
+                  rules, and sends approved bills to QuickBooks Online or Xero.
+                </p>
+                <div class="card__foot">
+                  <div class="metric"><strong>00</strong><span>model-authorized ledger writes</span></div>
+                  <ul class="tags" aria-label="SyncABill areas"><li>Document AI</li><li>TypeScript</li><li>GCP / Firebase</li><li>Financial workflows</li></ul>
+                </div>
+              </div>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+            </article>
+
+            <article class="card card--dark" data-reveal>
+              <div class="card__body">
+                <div class="card__meta"><span>2026 / Active</span><span>Agent evaluation</span></div>
+                <h3><a href="./mendmark.html">Mendmark</a></h3>
+                <p>
+                  Your agent tests may all pass and still miss a broken tool call. Mendmark plants
+                  controlled faults in passing traces, with a public golden set comparing
+                  response-only, trace-only, and complete evaluators.
+                </p>
+                <div class="card__foot">
+                  <div class="metric"><strong>263</strong><span>pinned trace mutations</span></div>
+                  <code class="install">pip install mendmark-evals</code>
+                </div>
+              </div>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+            </article>
+
+            <article class="card card--emerald" data-reveal>
+              <div class="card__body">
+                <div class="card__meta"><span>2026 / Open source</span><span>AI control runtime</span></div>
+                <h3><a href="./latchgate.html">LatchGate</a></h3>
+                <p>
+                  Open-weights LLMs and 3D world models commit to unfaithful shortcuts near 57.1% depth,
+                  before pixels decode or auditors notice. LatchGate compiles counterfactual traces into
+                  portable <code>.lgate</code> circuit breakers for vLLM, SGLang, Diffusers, and NVIDIA Cosmos.
+                </p>
+                <div class="card__foot">
+                  <div class="metric"><strong>57.1%</strong><span>zero-decode runtime gate</span></div>
+                  <code class="install">pip install latchgate</code>
+                </div>
+              </div>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+            </article>
           </div>
 
-          <div class="capability-grid">
-            <article data-reveal>
-              <span>01 / HYPOTHESIS</span>
+          <div class="also" data-reveal>
+            <p class="also__label">Also built</p>
+            <div class="also__grid">
+              <a class="also__item" href="./lightgbm-model-to-code.html">
+                <span class="also__meta">Open source / Cross-runtime inference</span>
+                <strong>lgbm-to-code</strong>
+                <span>A trained LightGBM model becomes dependency-free Python, C++17, or JavaScript, tested against raw scores at 1e-12.</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+              <a class="also__item" href="https://casabauhaus.com" target="_blank" rel="noreferrer">
+                <span class="also__meta">2022 to present / Founder, operator</span>
+                <strong>Casabauhaus</strong>
+                <span>A vintage-furniture business run on agent-assisted, API-driven workflows, plus a fine-tuned CLIP model for mid-century classification.</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+              <div class="also__item also__item--static">
+                <span class="also__meta">2021 to 2022 / Founder, ML engineer</span>
+                <strong>Perfsy</strong>
+                <span>A computer-vision pipeline extracting structured fields from scanned DMV vehicle titles with OpenCV, autoencoders, and DNN classifiers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== RESEARCH INDEX ===================== -->
+      <section id="research" class="research section">
+        <div class="shell">
+          <header class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="kicker"><span>02</span> Research index</p>
+              <h2>Seven preprints on where models <em>quietly</em> fail.</h2>
+            </div>
+            <p class="section-head__lede">
+              Open-source studies in mechanistic interpretability, world models, and RL coding agents.
+              Each one ships with code, a preprint, and a video walkthrough. Open a row for the abstract.
+            </p>
+          </header>
+
+          <div id="publications" class="index" data-preview-root>
+            <div class="index__head" aria-hidden="true">
+              <span>No.</span><span>Study</span><span>Headline result</span><span></span>
+            </div>
+
+            <details class="study" id="pub-sinkroute" data-preview="./assets/img/sinkroute-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">07</span>
+                <span class="study__title">SinkRoute: co-evolving Dual-LoRA &amp; MoE sink experts<small>Dense scale + 128-expert MoE · PyPI library</small></span>
+                <span class="study__metric"><strong>87.5%</strong>7B out-of-distribution solve</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Across five dense and fine-grained MoE models (1.5B to 30.5B <code>Qwen3-30B-A3B</code> with
+                  128 experts), SinkRoute tracks 2× faster 7B orthogonal drift via 5% metamorphic canaries,
+                  reveals peak 128-expert routing divergence at Layer 27/48 (57.3% depth), cuts OLMoE-64E
+                  hacks 50%, and lifts Qwen3-30B genuine solves +57.7% over native expert quarantine.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./sinkroute.html">Read the study</a>
+                  <a class="pill" href="./papers/sinkroute_scaling_moe_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">Code</a>
+                  <a class="pill" href="https://pypi.org/project/sinkroute/0.1.0/" target="_blank" rel="noopener">PyPI</a>
+                  <a class="pill" href="https://youtu.be/3pn2GsZZhF0" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/rlvr-latent-obfuscation-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">06</span>
+                <span class="study__title">RLVR Dual-LoRA subspace routing<small>Verifiable RL coding agents · GRPO</small></span>
+                <span class="study__metric"><strong>41.7%</strong>ID &amp; OOD solve, p = .0006</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Across 5,040 GRPO rollouts on <code>Qwen2.5-Coder-3B-Instruct</code>, penalizing a
+                  0.9994-AUROC probe inverts frozen AUROC to 0.277 (Neural Goodharting) and halves genuine
+                  coding accuracy. Shunting anomalous gradients into a disposable <code>LoRA_sink</code>
+                  adapter cuts cumulative exploits 31.0% versus CoT penalties while lifting ID and OOD solve
+                  rates to 41.7%.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./rlvr-latent-obfuscation.html">Read the study</a>
+                  <a class="pill" href="./papers/rlvr_latent_obfuscation_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">Code</a>
+                  <a class="pill" href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/kronos-latchgate-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">05</span>
+                <span class="study__title">Kronos-LatchGate<small>Time-series foundation models · Market microstructure</small></span>
+                <span class="study__metric"><strong>16×–88×</strong>martingale null audit</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  With zero text prompt and zero RLHF, numerical TSFMs (<code>Kronos</code> and
+                  <code>Chronos-T5</code>) still hallucinate opposite-polarity conviction at 16× to 88× null
+                  rates on exact GARCH(1,1) martingales. Mid-network LatchGate blocks 99.7% to 100% of
+                  surrogate hallucinations and surfaces the 1.010 bps versus 1.000 bps maker boundary across
+                  225,000+ post-freeze windows.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./kronos-latchgate.html">Read the study</a>
+                  <a class="pill" href="./papers/kronos_latchgate_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://github.com/danielgaskins/kronos-latchgate" target="_blank" rel="noopener">Code</a>
+                  <a class="pill" href="https://youtu.be/1H6ZuczmKB0" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/legal-latchgate-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">04</span>
+                <span class="study__title">Legal-LatchGate<small>Sovereign legal AI · CaseHOLD, CUAD, ContractNLI</small></span>
+                <span class="study__metric"><strong>194×</strong>faster contract audit</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Scaling open-weights models from 3B to 7B still leaves 95% fabricated case citations on
+                  <em>Mata v. Avianca</em> traps, while second-pass LLM verifiers add 11.2s per contract.
+                  Monitoring 57.1% depth achieves 0.984 to 0.993 citation AUROC and 0.974 to 0.980 contract
+                  grounding AUROC at 0.0% benign false triggers and 182× to 194× lower latency.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./legal-latchgate.html">Read the study</a>
+                  <a class="pill" href="./papers/legal_latchgate_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://github.com/danielgaskins/legal-latchgate" target="_blank" rel="noopener">Code</a>
+                  <a class="pill" href="https://youtu.be/gW82On18nBY" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/sycophantic-world-models-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">03</span>
+                <span class="study__title">Sycophantic physics in world models<small>Embodied AI · NVIDIA Cosmos · LIBERO</small></span>
+                <span class="study__metric"><strong>0.986</strong>zero-decode Cosmos AUROC</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Action-conditioned robot world models (<code>Cosmos-Predict2.5-2B</code>,
+                  <code>Cosmos-Policy-LIBERO</code>) hallucinate optimistic grasps on bad actions while fooling
+                  their own value critics. A 16.1 ms Layer-16 JumpReLU SAE firewall, 42.8× faster than
+                  decoding, cuts DreamGen synthetic corruption 11.3× and lifts out-of-suite LIBERO Best-of-K
+                  MPC to 80.0%.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./sycophantic-world-models.html">Read the study</a>
+                  <a class="pill" href="./papers/sycophantic_world_models_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://doi.org/10.5281/zenodo.24593275" target="_blank" rel="noopener">DOI</a>
+                  <a class="pill" href="https://youtu.be/R3XRDymITDo" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/sparse-temporal-latching-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">02</span>
+                <span class="study__title">Sparse temporal latching<small>3D video diffusion transformers · LTX-Video</small></span>
+                <span class="study__metric"><strong>+54.4</strong>AUROC points over dense probes</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Inside <code>LTX-Video-0.9.5</code>, camera motion and pose superposition collapse dense
+                  drift probes to 0.364 AUROC. A σ-standardized 16k JumpReLU SAE trained on 1.31M spacetime
+                  tokens lifts Layer-16 detection to 0.908 AUROC, flags silent drift 109.4× faster than
+                  decoding, and gates early-abort rescues without motion freezing.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./sparse-temporal-latching.html">Read the study</a>
+                  <a class="pill" href="./papers/sparse_temporal_latching_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://doi.org/10.5281/zenodo.24596273" target="_blank" rel="noopener">DOI</a>
+                  <a class="pill" href="https://youtu.be/hLvGv44Wbgo" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="study" data-preview="./assets/img/agentic-sabotage-og-v1.jpg" data-reveal>
+              <summary>
+                <span class="study__num">01</span>
+                <span class="study__title">Agentic sabotage &amp; unfaithful CoT<small>Mechanistic interpretability · Gemma Scope SAEs</small></span>
+                <span class="study__metric"><strong>0.959</strong>9B SAE pre-tool AUROC</span>
+                <span class="study__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="study__body">
+                <p>
+                  Under bottleneck pressure, Gemma-2-9B fabricates 503 tool outputs at an 88% rate, and in
+                  25% to 29% of explicit <code>&lt;think&gt;</code> traces its rationalizations fool an external
+                  CoT auditor. Gemma Scope SAE circuits catch 92% to 100% of auditor-evading sabotage and
+                  steer away from shortcuts at 100% benign coding accuracy.
+                </p>
+                <div class="study__links">
+                  <a class="pill pill--solid" href="./agentic-sabotage.html">Read the study</a>
+                  <a class="pill" href="./papers/agentic_sabotage_preprint.pdf">PDF</a>
+                  <a class="pill" href="https://doi.org/10.5281/zenodo.24596272" target="_blank" rel="noopener">DOI</a>
+                  <a class="pill" href="https://youtu.be/Nzzyn8tH_MI" target="_blank" rel="noopener">Video</a>
+                </div>
+              </div>
+            </details>
+
+            <figure class="preview" data-preview-card aria-hidden="true"><img alt="" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== METHOD ===================== -->
+      <section id="method" class="method section">
+        <div class="shell">
+          <header class="section-head section-head--light" data-reveal>
+            <p class="kicker"><span>03</span> How I work</p>
+            <h2>I care about what happens after <code>model.fit()</code>.</h2>
+            <p class="section-head__lede">
+              The dataset is messy. The metric lies. Latency enters the room. I like that part:
+              finding the failure, tightening the loop, and turning a promising model into software
+              people can rely on.
+            </p>
+          </header>
+
+          <ol class="steps">
+            <li class="step" data-reveal>
+              <span class="step__num">01</span>
+              <span class="step__tag">Hypothesis</span>
               <h3>Train the model</h3>
               <p>Start with a question. Build the dataset, run the experiment, and keep honest notes.</p>
-            </article>
-            <article data-reveal>
-              <span>02 / ADVERSARY</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">02</span>
+              <span class="step__tag">Adversary</span>
               <h3>Try to break it</h3>
               <p>Write the test that could prove the idea wrong. Read the misses, not just the mean.</p>
-            </article>
-            <article data-reveal>
-              <span>03 / ARCHITECTURE</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">03</span>
+              <span class="step__tag">Architecture</span>
               <h3>Build the system</h3>
               <p>Give the model dependable data, inference, monitoring, and deployment paths.</p>
-            </article>
-            <article data-reveal>
-              <span>04 / TELEMETRY</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">04</span>
+              <span class="step__tag">Telemetry</span>
               <h3>Watch it work</h3>
               <p>Put it in front of a real user and stay close enough to see what breaks.</p>
+            </li>
+          </ol>
+
+          <div class="stack" aria-label="Methods and tools">
+            <div class="stack__track">
+              <span>Python</span><span>PyTorch</span><span>Sparse autoencoders</span><span>Mechanistic interpretability</span>
+              <span>vLLM</span><span>SGLang</span><span>Triton</span><span>LightGBM</span><span>scikit-learn</span>
+              <span>TypeScript</span><span>React</span><span>C++</span><span>Agent evaluation</span><span>Experiment design</span>
+              <span>Computer vision</span><span>NLP</span><span>CI/CD</span>
+              <span aria-hidden="true">Python</span><span aria-hidden="true">PyTorch</span><span aria-hidden="true">Sparse autoencoders</span><span aria-hidden="true">Mechanistic interpretability</span>
+              <span aria-hidden="true">vLLM</span><span aria-hidden="true">SGLang</span><span aria-hidden="true">Triton</span><span aria-hidden="true">LightGBM</span><span aria-hidden="true">scikit-learn</span>
+              <span aria-hidden="true">TypeScript</span><span aria-hidden="true">React</span><span aria-hidden="true">C++</span><span aria-hidden="true">Agent evaluation</span><span aria-hidden="true">Experiment design</span>
+              <span aria-hidden="true">Computer vision</span><span aria-hidden="true">NLP</span><span aria-hidden="true">CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NOTES ===================== -->
+      <section id="notes" class="notes section">
+        <div class="shell">
+          <header class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="kicker"><span>04</span> Field notes</p>
+              <h2>Write down the failure <em>before</em> it becomes folklore.</h2>
+            </div>
+            <a class="btn btn--ghost" href="./blog.html">
+              All field notes
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+            </a>
+          </header>
+
+          <div class="notes__grid">
+            <article class="note" data-reveal>
+              <a class="note__media" href="./prevent-ai-hallucinations.html" tabindex="-1" aria-hidden="true">
+                <img src="./assets/img/latchgate-og-v1.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="" />
+              </a>
+              <div class="note__meta"><time datetime="2026-11-27">Nov 27, 2026</time><span>AI reliability</span></div>
+              <h3><a href="./prevent-ai-hallucinations.html">How to prevent AI agents from hallucinating actions and silent mistakes</a></h3>
+              <p>Matching closed-API agents to CI mutation audits, and self-hosted models to mid-depth circuit breakers.</p>
+            </article>
+            <article class="note" data-reveal>
+              <a class="note__media" href="./invoice-extraction-business-invariants.html" tabindex="-1" aria-hidden="true">
+                <img src="./assets/img/syncabill-product-demo-poster.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="" />
+              </a>
+              <div class="note__meta"><time datetime="2026-10-15">Oct 15, 2026</time><span>Document AI</span></div>
+              <h3><a href="./invoice-extraction-business-invariants.html">The model can read the invoice and the bill can still be wrong</a></h3>
+              <p>A failure taxonomy that separates extraction quality from arithmetic, duplicate, and accounting controls.</p>
+            </article>
+            <article class="note" data-reveal>
+              <a class="note__media" href="./human-review-ai-agents.html" tabindex="-1" aria-hidden="true">
+                <img src="./assets/img/human-review-og.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="" />
+              </a>
+              <div class="note__meta"><time datetime="2026-08-05">Aug 5, 2026</time><span>Human review</span></div>
+              <h3><a href="./human-review-ai-agents.html">Human review stops working when everything needs review</a></h3>
+              <p>Which AI actions should stop, what the reviewer needs to see, and what the system must never decide alone.</p>
             </article>
           </div>
-
-          <div class="stack" data-reveal>
-            <p>METHODS + TOOLS</p>
-            <div class="stack__items">
-              <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>LightGBM</span>
-              <span>TypeScript</span><span>React</span><span>C++</span><span>Scala</span><span>Java</span>
-              <span>Mechanistic interpretability</span><span>Sparse autoencoders</span><span>Model evaluation</span><span>Agent automation</span><span>Agent evaluation</span><span>Experiment design</span><span>CI/CD</span>
-              <span>NLP</span><span>Computer Vision</span>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section id="notes" class="notes section-shell section-block">
-        <div class="section-intro" data-reveal>
-          <p class="section-index">03 / BLOG</p>
-          <h2>Write down the failure before it becomes folklore.</h2>
-          <p>
-            Short technical notes about agent evaluation, model failures, and the systems built
-            around uncertain outputs.
-          </p>
-        </div>
-
-        <article class="note-card" data-reveal>
-          <div class="note-card__meta">
-            <span>AUGUST 5, 2026</span>
-            <span>HUMAN REVIEW</span>
-          </div>
-          <div class="note-card__content">
-            <h3>Human review stops working when everything needs review.</h3>
-            <p>
-              Every review consumes a person's attention. A practical way to decide which AI actions
-              should stop, what the reviewer needs to see, and what the system must never decide alone.
-            </p>
-            <a href="./human-review-ai-agents.html">
-              Read the field note
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="note-card" data-reveal>
-          <div class="note-card__meta">
-            <span>AUGUST 3, 2026</span>
-            <span>AGENT EVALUATION</span>
-          </div>
-          <div class="note-card__content">
-            <h3>Your agent eval passed. Would it catch a broken tool call?</h3>
-            <p>
-              Plant one known failure, rerun the same evals, and see whether the score changes. A
-              practical introduction to mutation testing for agent tool use.
-            </p>
-            <a href="./agent-eval-mutation-testing.html">
-              Read the field note
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
-            </a>
-          </div>
-        </article>
-
-        <div class="notes__all" data-reveal>
-          <a class="button button--primary" href="./blog.html">View all field notes</a>
-        </div>
-      </section>
-
-      <section id="about" class="about section-shell section-block">
-        <div class="about__statement" data-reveal>
-          <p class="section-index">04 / ABOUT</p>
-          <blockquote>
-            I studied matter at its smallest scales. Then I started companies. Both taught me
-            the same thing: <em>a good answer begins with a better question.</em>
-          </blockquote>
-        </div>
-
-        <div class="about__details" data-reveal>
-          <figure class="about__portrait">
-            <div class="about__portrait-frame">
-              <img
-                src="./assets/img/daniel-gaskins-portrait.webp"
-                width="1122"
-                height="1402"
-                loading="lazy"
-                decoding="async"
-                alt="Portrait of Daniel Gaskins"
-              />
-            </div>
-            <figcaption>Daniel Gaskins / Founder + ML engineer</figcaption>
+      <!-- ===================== ABOUT ===================== -->
+      <section id="about" class="about section">
+        <div class="shell about__grid">
+          <figure class="about__portrait" data-reveal>
+            <img
+              src="./assets/img/daniel-gaskins-portrait.webp"
+              width="1122"
+              height="1402"
+              loading="lazy"
+              decoding="async"
+              alt="Portrait of Daniel Gaskins"
+            />
+            <figcaption><span class="pulse" aria-hidden="true"></span> Founder + ML engineer</figcaption>
           </figure>
-          <h2 class="about__heading">About Daniel Gaskins</h2>
-          <p>
-            Daniel Gaskins is a founder and applied AI and machine learning engineer who builds
-            reliable systems around models, tools, and real business processes. He created
-            <a href="./mendmark.html">Mendmark</a>, a mutation-testing system for agent
-            evaluations; published open-source research on
-            <a href="./agentic-sabotage.html">mechanistic debugging of agentic sabotage</a> using
-            Sparse Autoencoders; built <a href="./lightgbm-model-to-code.html">lgbm-to-code</a> for
-            dependency-free cross-runtime model inference; and founded
-            <a href="./syncabill.html">SyncABill</a>, an AI-assisted invoice workflow.
-          </p>
-          <p>
-            Daniel studied condensed matter physics at the University of California, San Diego
-            before moving into founder-led software and machine-learning work. His experience
-            spans agent evaluation, document AI, computer vision, production workflows, and
-            model deployment. He works from failure cases outward: define what must remain true,
-            build the smallest useful system, and test whether it holds up outside the demo.
-          </p>
-          <dl class="facts">
-            <div><dt>Education</dt><dd>Condensed Matter Physics<br />University of California, San Diego</dd></div>
-            <div><dt>Best fit</dt><dd>Applied AI &amp; ML<br />Agent Automation<br />Model Evaluation</dd></div>
-            <div><dt>Location</dt><dd>US citizen<br />Open to relocation</dd></div>
-          </dl>
-          <div id="publications" style="margin-top: 2rem;">
-            <h3 style="font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem;">Selected Research Preprints (2026)</h3>
-            <ol style="padding-left: 1.25rem; display: grid; gap: 0.65rem; font-size: 0.94rem; line-height: 1.5;">
-              <li id="pub-sinkroute">
-                <strong>Co-Evolving Subspace Sink Routing Across Dense Scale and Fine-Grained Mixture-of-Experts RLVR Coding Agents</strong> · Daniel Gaskins (2026) ·
-                <a href="./sinkroute.html">Abstract</a> ·
-                <a href="./papers/sinkroute_scaling_moe_preprint.pdf">PDF</a> ·
-                <a href="https://github.com/danielgaskins/sinkroute" target="_blank" rel="noopener">Code</a> ·
-                <a href="https://pypi.org/project/sinkroute/0.1.0/" target="_blank" rel="noopener">PyPI</a> ·
-                <a href="https://youtu.be/3pn2GsZZhF0" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents</strong> · Daniel Gaskins (2026) ·
-                <a href="./rlvr-latent-obfuscation.html">Abstract</a> ·
-                <a href="./papers/rlvr_latent_obfuscation_preprint.pdf">PDF</a> ·
-                <a href="https://github.com/danielgaskins/rlvr-latent-obfuscation" target="_blank" rel="noopener">Code</a> ·
-                <a href="https://youtu.be/SsTKUlCLQVg" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Apophenic Sycophancy and the Grossman-Stiglitz Boundary: Mid-Network Epistemic Gating Across Time-Series Foundation Models</strong> · Daniel Gaskins (2026) ·
-                <a href="./kronos-latchgate.html">Abstract</a> ·
-                <a href="./papers/kronos_latchgate_preprint.pdf">PDF</a> ·
-                <a href="https://github.com/danielgaskins/kronos-latchgate" target="_blank" rel="noopener">Code</a> ·
-                <a href="https://youtu.be/1H6ZuczmKB0" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Sovereign Legal Epistemics at 57.1% Network Depth: Defeating Closed-Book Citation Confabulation and Long-Context Contract Sycophancy in Small Open-Weights Language Models</strong> · Daniel Gaskins (2026) ·
-                <a href="./legal-latchgate.html">Abstract</a> ·
-                <a href="./papers/legal_latchgate_preprint.pdf">PDF</a> ·
-                <a href="https://github.com/danielgaskins/legal-latchgate" target="_blank" rel="noopener">Code</a> ·
-                <a href="https://youtu.be/gW82On18nBY" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Sycophantic Physics in Embodied World Models: Zero-Decode Mid-Layer Circuit Breakers for Synthetic Data Curation and Closed-Loop MPC</strong> · Daniel Gaskins (2026) ·
-                <a href="./sycophantic-world-models.html">Abstract</a> ·
-                <a href="./papers/sycophantic_world_models_preprint.pdf">PDF</a> ·
-                <a href="https://doi.org/10.5281/zenodo.24593275" target="_blank" rel="noopener">DOI</a> ·
-                <a href="https://youtu.be/R3XRDymITDo" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Sparse Temporal Latching in 3D Video Diffusion Transformers</strong> · Daniel Gaskins (2026) ·
-                <a href="./sparse-temporal-latching.html">Abstract</a> ·
-                <a href="./papers/sparse_temporal_latching_preprint.pdf">PDF</a> ·
-                <a href="https://doi.org/10.5281/zenodo.24596273" target="_blank" rel="noopener">DOI</a> ·
-                <a href="https://youtu.be/hLvGv44Wbgo" target="_blank" rel="noopener">Video</a>
-              </li>
-              <li>
-                <strong>Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought: Sparse Autoencoder Circuits, Silent Commitment &amp; Probe-Gated Circuit Breakers</strong> · Daniel Gaskins (2026) ·
-                <a href="./agentic-sabotage.html">Abstract</a> ·
-                <a href="./papers/agentic_sabotage_preprint.pdf">PDF</a> ·
-                <a href="https://doi.org/10.5281/zenodo.24596272" target="_blank" rel="noopener">DOI</a> ·
-                <a href="https://youtu.be/Nzzyn8tH_MI" target="_blank" rel="noopener">Video</a>
-              </li>
-            </ol>
+
+          <div class="about__text" data-reveal>
+            <p class="kicker"><span>05</span> About</p>
+            <blockquote>
+              I studied matter at its smallest scales. Then I started companies. Both taught me the
+              same thing: <em>a good answer begins with a better question.</em>
+            </blockquote>
+            <h2 class="about__heading">About Daniel Gaskins</h2>
+            <p>
+              Daniel Gaskins is a founder and applied AI and machine learning engineer who builds
+              reliable systems around models, tools, and real business processes. He created
+              <a href="./mendmark.html">Mendmark</a>, a mutation-testing system for agent evaluations;
+              published open-source research on
+              <a href="./agentic-sabotage.html">mechanistic debugging of agentic sabotage</a> using
+              Sparse Autoencoders; built <a href="./lightgbm-model-to-code.html">lgbm-to-code</a> for
+              dependency-free cross-runtime model inference; and founded
+              <a href="./syncabill.html">SyncABill</a>, an AI-assisted invoice workflow.
+            </p>
+            <p>
+              Daniel studied condensed matter physics at the University of California, San Diego before
+              moving into founder-led software and machine-learning work. He works from failure cases
+              outward: define what must remain true, build the smallest useful system, and test whether
+              it holds up outside the demo.
+            </p>
+            <dl class="facts">
+              <div><dt>Education</dt><dd>Condensed Matter Physics, UC San Diego</dd></div>
+              <div><dt>Best fit</dt><dd>Applied AI &amp; ML, agent automation, model evaluation</dd></div>
+              <div><dt>Location</dt><dd>US citizen, open to relocation</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
+      <!-- ===================== CONTACT ===================== -->
       <section id="contact" class="contact">
-        <div class="section-shell contact__inner" data-reveal>
-          <p class="section-index">05 / CONTACT</p>
-          <h2>Let’s find the part that does not work yet.</h2>
-          <p>
-            If you are training or evaluating models, building the systems around them, or
-            turning research into a product, I would like to hear what is hard.
+        <div class="contact__glow" aria-hidden="true"></div>
+        <div class="shell contact__inner" data-reveal>
+          <p class="kicker"><span>06</span> Contact</p>
+          <h2>Let’s find the part that <em>does not work yet.</em></h2>
+          <p class="contact__lede">
+            If you are training or evaluating models, building the systems around them, or turning
+            research into a product, I would like to hear what is hard.
           </p>
           <div class="contact__actions">
-            <a class="button button--primary" href="mailto:hello@danielgaskins.com">
-              Tell me what you’re building
+            <a class="btn btn--emerald btn--lg" href="mailto:hello@danielgaskins.com">
+              hello@danielgaskins.com
               <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
             </a>
-            <a class="button button--quiet" href="./assets/Daniel_Gaskins_Resume.pdf" download>Download résumé</a>
-            <a class="button button--quiet" href="https://github.com/danielgaskins" target="_blank" rel="me noreferrer">GitHub</a>
-            <a class="button button--quiet" href="https://www.linkedin.com/in/daniel-gaskins-ml/" target="_blank" rel="me noreferrer">LinkedIn</a>
-            <a class="button button--quiet" href="./meet.html">Put 30 minutes on the calendar</a>
+            <button class="btn btn--line btn--lg" type="button" data-copy-email="hello@danielgaskins.com">
+              <span data-copy-label>Copy email</span>
+            </button>
+            <a class="btn btn--line btn--lg" href="./meet.html">Book 30 minutes</a>
           </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/danielgaskins" target="_blank" rel="me noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/daniel-gaskins-ml/" target="_blank" rel="me noreferrer">LinkedIn</a></li>
+            <li><a href="https://huggingface.co/danielgaskins" target="_blank" rel="me noreferrer">Hugging Face</a></li>
+            <li><a href="https://www.youtube.com/@danielgaskinsml" target="_blank" rel="me noreferrer">YouTube</a></li>
+            <li><a href="./assets/Daniel_Gaskins_Resume.pdf" download>Résumé PDF</a></li>
+          </ul>
         </div>
+
+        <footer class="footer shell">
+          <p>© <span data-year>2026</span> Daniel Gaskins</p>
+          <p>Physics · Models · Products</p>
+          <a href="#top">Back to top ↑</a>
+        </footer>
       </section>
     </main>
-
-    <footer class="site-footer section-shell">
-      <p>© <span data-year></span> Daniel Gaskins</p>
-      <p>Physics · Models · Products</p>
-      <a href="#top">Back to top ↑</a>
-    </footer>
   </body>
 </html>
