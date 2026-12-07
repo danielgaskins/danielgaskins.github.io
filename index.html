@@ -43,21 +43,21 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./home.css" />
+    <link rel="stylesheet" href="./bauhaus.css" />
     <script src="./home.js" defer></script>
     <script type="application/ld+json">
       {
@@ -129,30 +129,26 @@
         ]
       }
     </script>
-  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="nav" data-header>
       <div class="nav__bar">
         <a class="brand" href="#top" aria-label="Daniel Gaskins, home">
-          <span class="brand__mark" aria-hidden="true"><i></i></span>
-          <span class="brand__name">Daniel Gaskins</span>
+          <span class="brand__mark" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></span>
+          <span class="brand__name">Daniel<br />Gaskins</span>
         </a>
 
         <nav id="site-nav" class="nav__links" aria-label="Primary navigation">
-          <a href="#work" data-nav="work">Work</a>
-          <a href="#research" data-nav="research">Research</a>
-          <a href="#method" data-nav="method">Method</a>
-          <a href="#notes" data-nav="notes">Notes</a>
-          <a href="#about" data-nav="about">About</a>
-          <a class="nav__resume" href="./resume.html">Résumé</a>
+          <a href="#work" data-nav="work"><span>01</span>Work</a>
+          <a href="#research" data-nav="research"><span>02</span>Research</a>
+          <a href="#method" data-nav="method"><span>03</span>Method</a>
+          <a href="#notes" data-nav="notes"><span>04</span>Notes</a>
+          <a href="#about" data-nav="about"><span>05</span>About</a>
+          <a class="nav__resume" href="./resume.html"><span>CV</span>Résumé</a>
         </nav>
 
-        <a class="nav__cta" href="./meet.html">
-          <span class="nav__cta-dot" aria-hidden="true"></span>
-          Talk with me
-        </a>
+        <a class="nav__cta" href="./meet.html">Talk with me <i aria-hidden="true"></i></a>
 
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span></span><span></span>
@@ -162,44 +158,14 @@
     </header>
 
     <main id="main">
-      <!-- ===================== HERO: scroll-scrubbed monolith ===================== -->
+      <!-- ===================== HERO ===================== -->
       <section id="top" class="hero" data-hero-runway>
         <div class="hero__stage" data-hero-stage>
-          <div class="hero__backdrop" aria-hidden="true">
-            <div class="hero__glow"></div>
-            <div class="hero__grid"></div>
-          </div>
-
-          <div
-            class="hero__sculpture"
-            aria-hidden="true"
-            data-monolith-stage
-            data-av1-desktop="./assets/media/monolith-1280.av1.webm"
-            data-av1-mobile="./assets/media/monolith-768.av1.webm"
-            data-h264-desktop="./assets/media/monolith-1280.h264.mp4"
-            data-h264-mobile="./assets/media/monolith-768.h264.mp4"
-          >
-            <picture class="hero__poster">
-              <source media="(max-width: 900px)" srcset="./assets/img/monolith-frame0-alpha-mobile.webp" type="image/webp" />
-              <img
-                class="hero__lcp"
-                src="./assets/img/monolith-frame0-alpha.webp"
-                width="1280"
-                height="720"
-                alt=""
-                fetchpriority="high"
-                decoding="sync"
-              />
-            </picture>
-            <video class="hero__video" data-scrub-video muted playsinline preload="none" tabindex="-1"></video>
-            <canvas class="hero__canvas" data-monolith-canvas></canvas>
-          </div>
-
-          <div class="hero__content shell">
+          <div class="hero__left">
             <div class="hero__copy" data-hero-copy>
-              <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Applied AI &amp; ML engineer · Founder</p>
+              <p class="tag"><span class="tag__dot" aria-hidden="true"></span>Applied AI &amp; ML engineer / Founder</p>
               <h1>
-                Daniel Gaskins builds
+                Daniel Gaskins builds<br />
                 <em>AI that survives the real world.</em>
               </h1>
               <p class="hero__lede">
@@ -207,80 +173,104 @@
                 and build useful systems around what survives.
               </p>
               <div class="hero__actions">
-                <a class="btn btn--dark" href="#work">
+                <a class="btn btn--ink" href="#work">
                   See the work
-                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg>
+                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5" /></svg>
                 </a>
-                <a class="btn btn--ghost" href="./resume.html">Read my résumé</a>
+                <a class="btn btn--line" href="./resume.html">Read my résumé</a>
               </div>
-              <ul class="hero__facts" aria-label="At a glance">
-                <li><strong>7</strong> research preprints in 2026</li>
-                <li><strong>4</strong> open-source PyPI packages</li>
-                <li><strong>UCSD</strong> condensed matter physics</li>
-              </ul>
             </div>
 
             <div class="hero__insight" aria-live="polite" data-hero-insight>
               <p class="hero__insight-kicker" data-lab-stage>01 / Closed monolith</p>
               <p class="hero__insight-quote" data-lab-insight>If the data is wrong, nothing downstream can save it.</p>
             </div>
+
+            <ol class="hero__rail" data-pipeline aria-label="Scroll-driven system inspection stages">
+              <li class="hero__rail-track" aria-hidden="true"><span data-scrub-fill></span></li>
+              <li>
+                <button class="rail-step is-active" type="button" data-stage="Data" data-target-progress="0.2"
+                  data-kicker="01 / Closed monolith" data-insight="If the data is wrong, nothing downstream can save it." aria-pressed="true">
+                  <span class="rail-step__num">01</span>
+                  <span class="rail-step__label">Data<small>curate + prepare</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="rail-step" type="button" data-stage="Train" data-target-progress="0.46"
+                  data-kicker="02 / Shell separation" data-insight="A run without a hypothesis is just a GPU bill." aria-pressed="false">
+                  <span class="rail-step__num">02</span>
+                  <span class="rail-step__label">Train<small>iterate + learn</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="rail-step" type="button" data-stage="Eval" data-target-progress="0.7"
+                  data-kicker="03 / Core inspection" data-insight="A metric matters only if it catches a real failure." aria-pressed="false">
+                  <span class="rail-step__num">03</span>
+                  <span class="rail-step__label">Eval<small>measure + inspect</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="rail-step" type="button" data-stage="Ship" data-target-progress="1"
+                  data-kicker="04 / Full cutaway" data-insight="The first production run is the next experiment." aria-pressed="false">
+                  <span class="rail-step__num">04</span>
+                  <span class="rail-step__label">Ship<small>serve + observe</small></span>
+                </button>
+              </li>
+            </ol>
           </div>
 
-          <ol class="hero__rail" data-pipeline aria-label="Scroll-driven system inspection stages">
-            <li class="hero__rail-track" aria-hidden="true"><span data-scrub-fill></span></li>
-            <li>
-              <button class="rail-step is-active" type="button" data-stage="Data" data-target-progress="0.2"
-                data-kicker="01 / Closed monolith" data-insight="If the data is wrong, nothing downstream can save it." aria-pressed="true">
-                <span class="rail-step__num">01</span>
-                <span class="rail-step__label">Data<small>curate + prepare</small></span>
-              </button>
-            </li>
-            <li>
-              <button class="rail-step" type="button" data-stage="Train" data-target-progress="0.46"
-                data-kicker="02 / Shell separation" data-insight="A run without a hypothesis is just a GPU bill." aria-pressed="false">
-                <span class="rail-step__num">02</span>
-                <span class="rail-step__label">Train<small>iterate + learn</small></span>
-              </button>
-            </li>
-            <li>
-              <button class="rail-step" type="button" data-stage="Eval" data-target-progress="0.7"
-                data-kicker="03 / Core inspection" data-insight="A metric matters only if it catches a real failure." aria-pressed="false">
-                <span class="rail-step__num">03</span>
-                <span class="rail-step__label">Eval<small>measure + inspect</small></span>
-              </button>
-            </li>
-            <li>
-              <button class="rail-step" type="button" data-stage="Ship" data-target-progress="1"
-                data-kicker="04 / Full cutaway" data-insight="The first production run is the next experiment." aria-pressed="false">
-                <span class="rail-step__num">04</span>
-                <span class="rail-step__label">Ship<small>serve + observe</small></span>
-              </button>
-            </li>
-          </ol>
+          <div class="hero__right">
+            <div class="hero__shapes" aria-hidden="true">
+              <span class="shape shape--ring"></span>
+              <span class="shape shape--disc"></span>
+              <span class="shape shape--square"></span>
+              <span class="shape shape--half"></span>
+              <span class="shape shape--tri"></span>
+              <span class="shape shape--bar"></span>
+            </div>
 
-          <div class="hero__scroll" aria-hidden="true">
-            <span class="hero__mouse"><i></i></span>
-            <span data-scroll-hint>Scroll to open the system</span>
+            <div
+              class="hero__sculpture"
+              aria-hidden="true"
+              data-monolith-stage
+              data-av1-desktop="./assets/media/monolith-1280.av1.webm"
+              data-av1-mobile="./assets/media/monolith-768.av1.webm"
+              data-h264-desktop="./assets/media/monolith-1280.h264.mp4"
+              data-h264-mobile="./assets/media/monolith-768.h264.mp4"
+            >
+              <picture class="hero__poster">
+                <source media="(max-width: 900px)" srcset="./assets/img/monolith-frame0-alpha-mobile.webp" type="image/webp" />
+                <img class="hero__lcp" src="./assets/img/monolith-frame0-alpha.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="sync" />
+              </picture>
+              <video class="hero__video" data-scrub-video muted playsinline preload="none" tabindex="-1"></video>
+              <canvas class="hero__canvas" data-monolith-canvas></canvas>
+            </div>
+
+            <p class="hero__caption" aria-hidden="true"><span data-scroll-hint>Scroll to open the system</span></p>
           </div>
         </div>
       </section>
 
-      <!-- ===================== PROOF STRIP ===================== -->
+      <!-- ===================== PROOF: color blocks ===================== -->
       <section class="proof" aria-label="Selected results">
-        <div class="shell proof__grid">
-          <div class="proof__item" data-reveal>
+        <div class="proof__grid">
+          <div class="proof__item proof__item--ink" data-reveal>
+            <span class="glyph glyph--circle" aria-hidden="true"></span>
             <strong>0</strong>
             <span>model-authorized ledger writes in SyncABill</span>
           </div>
-          <div class="proof__item" data-reveal>
+          <div class="proof__item proof__item--glow" data-reveal>
+            <span class="glyph glyph--square" aria-hidden="true"></span>
             <strong>263</strong>
             <span>pinned trace mutations in the Mendmark golden set</span>
           </div>
-          <div class="proof__item" data-reveal>
+          <div class="proof__item proof__item--paper" data-reveal>
+            <span class="glyph glyph--triangle" aria-hidden="true"></span>
             <strong>0.0%</strong>
             <span>benign capability tax from LatchGate circuit breakers</span>
           </div>
-          <div class="proof__item" data-reveal>
+          <div class="proof__item proof__item--deep" data-reveal>
+            <span class="glyph glyph--half" aria-hidden="true"></span>
             <strong>1e-12</strong>
             <span>cross-runtime parity tolerance in lgbm-to-code</span>
           </div>
@@ -290,19 +280,22 @@
       <!-- ===================== WORK ===================== -->
       <section id="work" class="work section">
         <div class="shell">
-          <header class="section-head" data-reveal>
-            <p class="kicker"><span>01</span> Selected work</p>
-            <h2>I build the test <em>before</em> I trust the result.</h2>
-            <p class="section-head__lede">
-              Recent work starts with an uncomfortable question: how could this result be wrong?
-              I turn that question into a test, build the surrounding system, and keep the failure
-              visible long enough to learn from it.
-            </p>
+          <header class="head" data-reveal>
+            <div class="head__index"><span>01</span><small>Selected work</small></div>
+            <div class="head__main">
+              <h2>I build the test <mark>before</mark> I trust the result.</h2>
+              <p>
+                Recent work starts with an uncomfortable question: how could this result be wrong?
+                I turn that question into a test, build the surrounding system, and keep the failure
+                visible long enough to learn from it.
+              </p>
+            </div>
           </header>
 
           <div class="bento">
             <article class="card card--feature" data-reveal>
               <a class="card__media mock" href="./syncabill.html" tabindex="-1" aria-hidden="true">
+                <span class="mock__disc"></span>
                 <span class="mock__doc">
                   <span class="mock__doc-head"><b>Invoice</b><span>INV-20418</span></span>
                   <span class="mock__field"><i>Vendor</i><b>Northwind Supply Co.</b></span>
@@ -316,7 +309,6 @@
                   <span class="mock__check"><em></em>Vendor matches ledger</span>
                   <span class="mock__check mock__check--wait"><em></em>Controller approval</span>
                 </span>
-                <span class="mock__dest">Approved bills sync to <b>QuickBooks Online</b> or <b>Xero</b></span>
               </a>
               <div class="card__body">
                 <div class="card__meta"><span>2025 to present</span><span>Founder / Applied AI engineer</span></div>
@@ -331,10 +323,11 @@
                   <ul class="tags" aria-label="SyncABill areas"><li>Document AI</li><li>TypeScript</li><li>GCP / Firebase</li><li>Financial workflows</li></ul>
                 </div>
               </div>
-              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
             </article>
 
-            <article class="card card--dark" data-reveal>
+            <article class="card card--ink" data-reveal>
+              <span class="card__shape card__shape--circle" aria-hidden="true"></span>
               <div class="card__body">
                 <div class="card__meta"><span>2026 / Active</span><span>Agent evaluation</span></div>
                 <h3><a href="./mendmark.html">Mendmark</a></h3>
@@ -348,10 +341,11 @@
                   <code class="install">pip install mendmark-evals</code>
                 </div>
               </div>
-              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
             </article>
 
-            <article class="card card--emerald" data-reveal>
+            <article class="card card--deep" data-reveal>
+              <span class="card__shape card__shape--tri" aria-hidden="true"></span>
               <div class="card__body">
                 <div class="card__meta"><span>2026 / Open source</span><span>AI control runtime</span></div>
                 <h3><a href="./latchgate.html">LatchGate</a></h3>
@@ -365,7 +359,7 @@
                   <code class="install">pip install latchgate</code>
                 </div>
               </div>
-              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
             </article>
           </div>
 
@@ -373,18 +367,19 @@
             <p class="also__label">Also built</p>
             <div class="also__grid">
               <a class="also__item" href="./lightgbm-model-to-code.html">
+                <span class="also__glyph glyph--circle" aria-hidden="true"></span>
                 <span class="also__meta">Open source / Cross-runtime inference</span>
                 <strong>lgbm-to-code</strong>
                 <span>A trained LightGBM model becomes dependency-free Python, C++17, or JavaScript, tested against raw scores at 1e-12.</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
               </a>
               <a class="also__item" href="https://casabauhaus.com" target="_blank" rel="noreferrer">
+                <span class="also__glyph glyph--square" aria-hidden="true"></span>
                 <span class="also__meta">2022 to present / Founder, operator</span>
                 <strong>Casabauhaus</strong>
                 <span>A vintage-furniture business run on agent-assisted, API-driven workflows, plus a fine-tuned CLIP model for mid-century classification.</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
               </a>
               <div class="also__item also__item--static">
+                <span class="also__glyph glyph--triangle" aria-hidden="true"></span>
                 <span class="also__meta">2021 to 2022 / Founder, ML engineer</span>
                 <strong>Perfsy</strong>
                 <span>A computer-vision pipeline extracting structured fields from scanned DMV vehicle titles with OpenCV, autoencoders, and DNN classifiers.</span>
@@ -394,25 +389,21 @@
         </div>
       </section>
 
-      <!-- ===================== RESEARCH INDEX ===================== -->
+      <!-- ===================== RESEARCH ===================== -->
       <section id="research" class="research section">
         <div class="shell">
-          <header class="section-head section-head--split" data-reveal>
-            <div>
-              <p class="kicker"><span>02</span> Research index</p>
-              <h2>Seven preprints on where models <em>quietly</em> fail.</h2>
+          <header class="head" data-reveal>
+            <div class="head__index"><span>02</span><small>Research index</small></div>
+            <div class="head__main">
+              <h2>Seven preprints on where models <mark>quietly</mark> fail.</h2>
+              <p>
+                Open-source studies in mechanistic interpretability, world models, and RL coding agents.
+                Each one ships with code, a preprint, and a video walkthrough. Open a row for the abstract.
+              </p>
             </div>
-            <p class="section-head__lede">
-              Open-source studies in mechanistic interpretability, world models, and RL coding agents.
-              Each one ships with code, a preprint, and a video walkthrough. Open a row for the abstract.
-            </p>
           </header>
 
           <div id="publications" class="index" data-preview-root>
-            <div class="index__head" aria-hidden="true">
-              <span>No.</span><span>Study</span><span>Headline result</span><span></span>
-            </div>
-
             <details class="study" id="pub-sinkroute" data-preview="./assets/img/sinkroute-og-v1.jpg" data-reveal>
               <summary>
                 <span class="study__num">07</span>
@@ -586,38 +577,40 @@
       <!-- ===================== METHOD ===================== -->
       <section id="method" class="method section">
         <div class="shell">
-          <header class="section-head section-head--light" data-reveal>
-            <p class="kicker"><span>03</span> How I work</p>
-            <h2>I care about what happens after <code>model.fit()</code>.</h2>
-            <p class="section-head__lede">
-              The dataset is messy. The metric lies. Latency enters the room. I like that part:
-              finding the failure, tightening the loop, and turning a promising model into software
-              people can rely on.
-            </p>
+          <header class="head head--light" data-reveal>
+            <div class="head__index"><span>03</span><small>How I work</small></div>
+            <div class="head__main">
+              <h2>I care about what happens after <code>model.fit()</code>.</h2>
+              <p>
+                The dataset is messy. The metric lies. Latency enters the room. I like that part:
+                finding the failure, tightening the loop, and turning a promising model into software
+                people can rely on.
+              </p>
+            </div>
           </header>
 
           <ol class="steps">
             <li class="step" data-reveal>
-              <span class="step__num">01</span>
-              <span class="step__tag">Hypothesis</span>
+              <span class="step__shape step__shape--circle" aria-hidden="true"></span>
+              <span class="step__num">01 / Hypothesis</span>
               <h3>Train the model</h3>
               <p>Start with a question. Build the dataset, run the experiment, and keep honest notes.</p>
             </li>
             <li class="step" data-reveal>
-              <span class="step__num">02</span>
-              <span class="step__tag">Adversary</span>
+              <span class="step__shape step__shape--tri" aria-hidden="true"></span>
+              <span class="step__num">02 / Adversary</span>
               <h3>Try to break it</h3>
               <p>Write the test that could prove the idea wrong. Read the misses, not just the mean.</p>
             </li>
             <li class="step" data-reveal>
-              <span class="step__num">03</span>
-              <span class="step__tag">Architecture</span>
+              <span class="step__shape step__shape--square" aria-hidden="true"></span>
+              <span class="step__num">03 / Architecture</span>
               <h3>Build the system</h3>
               <p>Give the model dependable data, inference, monitoring, and deployment paths.</p>
             </li>
             <li class="step" data-reveal>
-              <span class="step__num">04</span>
-              <span class="step__tag">Telemetry</span>
+              <span class="step__shape step__shape--half" aria-hidden="true"></span>
+              <span class="step__num">04 / Telemetry</span>
               <h3>Watch it work</h3>
               <p>Put it in front of a real user and stay close enough to see what breaks.</p>
             </li>
@@ -641,15 +634,15 @@
       <!-- ===================== NOTES ===================== -->
       <section id="notes" class="notes section">
         <div class="shell">
-          <header class="section-head section-head--split" data-reveal>
-            <div>
-              <p class="kicker"><span>04</span> Field notes</p>
-              <h2>Write down the failure <em>before</em> it becomes folklore.</h2>
+          <header class="head" data-reveal>
+            <div class="head__index"><span>04</span><small>Field notes</small></div>
+            <div class="head__main head__main--row">
+              <h2>Write down the failure <mark>before</mark> it becomes folklore.</h2>
+              <a class="btn btn--line" href="./blog.html">
+                All field notes
+                <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+              </a>
             </div>
-            <a class="btn btn--ghost" href="./blog.html">
-              All field notes
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
-            </a>
           </header>
 
           <div class="notes__grid">
@@ -685,22 +678,17 @@
       <section id="about" class="about section">
         <div class="shell about__grid">
           <figure class="about__portrait" data-reveal>
-            <img
-              src="./assets/img/daniel-gaskins-portrait.webp"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              alt="Portrait of Daniel Gaskins"
-            />
-            <figcaption><span class="pulse" aria-hidden="true"></span> Founder + ML engineer</figcaption>
+            <span class="about__disc" aria-hidden="true"></span>
+            <span class="about__square" aria-hidden="true"></span>
+            <img src="./assets/img/daniel-gaskins-portrait.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Portrait of Daniel Gaskins" />
+            <figcaption>Founder + ML engineer</figcaption>
           </figure>
 
           <div class="about__text" data-reveal>
-            <p class="kicker"><span>05</span> About</p>
+            <div class="head__index"><span>05</span><small>About</small></div>
             <blockquote>
               I studied matter at its smallest scales. Then I started companies. Both taught me the
-              same thing: <em>a good answer begins with a better question.</em>
+              same thing: <mark>a good answer begins with a better question.</mark>
             </blockquote>
             <h2 class="about__heading">About Daniel Gaskins</h2>
             <p>
@@ -730,18 +718,19 @@
 
       <!-- ===================== CONTACT ===================== -->
       <section id="contact" class="contact">
-        <div class="contact__glow" aria-hidden="true"></div>
+        <span class="contact__disc" aria-hidden="true"></span>
+        <span class="contact__square" aria-hidden="true"></span>
         <div class="shell contact__inner" data-reveal>
-          <p class="kicker"><span>06</span> Contact</p>
-          <h2>Let’s find the part that <em>does not work yet.</em></h2>
+          <div class="head__index"><span>06</span><small>Contact</small></div>
+          <h2>Let’s find the part that does not work yet.</h2>
           <p class="contact__lede">
             If you are training or evaluating models, building the systems around them, or turning
             research into a product, I would like to hear what is hard.
           </p>
           <div class="contact__actions">
-            <a class="btn btn--emerald btn--lg" href="mailto:hello@danielgaskins.com">
+            <a class="btn btn--ink btn--lg" href="mailto:hello@danielgaskins.com">
               hello@danielgaskins.com
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
             </a>
             <button class="btn btn--line btn--lg" type="button" data-copy-email="hello@danielgaskins.com">
               <span data-copy-label>Copy email</span>
@@ -756,13 +745,16 @@
             <li><a href="./assets/Daniel_Gaskins_Resume.pdf" download>Résumé PDF</a></li>
           </ul>
         </div>
+      </section>
 
-        <footer class="footer shell">
+      <footer class="footer">
+        <div class="shell footer__inner">
           <p>© <span data-year>2026</span> Daniel Gaskins</p>
+          <p class="footer__shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></p>
           <p>Physics · Models · Products</p>
           <a href="#top">Back to top ↑</a>
-        </footer>
-      </section>
+        </div>
+      </footer>
     </main>
   </body>
 </html>
