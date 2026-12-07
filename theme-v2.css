@@ -77,7 +77,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); }
 .case-flow > div { border: 2px solid var(--ink); background: var(--paper); }
 
 @media (max-width: 900px) {
-  .site-header, .site-header.is-scrolled { height: 64px; }
-  .wordmark { border-right: 0; }
-  .site-nav > a:not(.nav-cta) { border-left: 0; }
+  .site-header, .site-header.is-scrolled { height: 64px; padding-inline: 0 var(--gutter); }
+  .wordmark { border-right: 0; padding-left: var(--gutter); }
+  .nav-toggle { border: 2px solid var(--ink); border-radius: 0; background: var(--paper); }
+  .site-header.is-menu-open .nav-toggle { border-color: var(--ink); background: var(--ink); color: var(--acid); }
+  .site-nav { background: var(--paper); color: var(--ink); padding: 64px 0 40px; border-top: 2px solid var(--ink); }
+  .site-nav > a:not(.nav-cta) {
+    padding: 20px var(--gutter); border-left: 0; border-bottom: 2px solid var(--ink);
+    font: 700 22px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+  }
+  .site-nav > a:not(.nav-cta):hover, .site-nav > a:not(.nav-cta):active { background: var(--acid); color: var(--ink); }
+  .site-nav .nav-cta { margin: 28px var(--gutter) 0; padding: 18px 20px; justify-content: center; border: 2px solid var(--ink); }
 }
