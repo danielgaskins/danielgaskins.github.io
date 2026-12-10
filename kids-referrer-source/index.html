@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Kids Browser referrer-policy validation source</title>
+<style>
+body{font:24px system-ui;margin:36px;max-width:900px}
+code{overflow-wrap:anywhere}
+a{display:block;margin-top:32px;padding:18px;border:3px solid #245}
+</style>
+<h1>Referrer-policy validation source</h1>
+<p>This researcher-controlled page declares <code>no-referrer</code>. Its URL
+contains a synthetic marker only; it contains no account or user data.</p>
+<p id="source"></p>
+<a id="navigate" rel="noreferrer"
+   href="https://getwarewise.com/kids-referrer-destination/?case=trigger">
+  Open the unrelated-origin destination
+</a>
+<script>
+document.getElementById("source").textContent = "Source URL: " + location.href;
+</script>
